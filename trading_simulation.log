@@ -1,0 +1,18 @@
+2025-08-20 22:51:08,233 - __main__ - INFO - Trading Simulation initialized
+2025-08-20 22:51:08,233 - __main__ - INFO - Setting up trading environment...
+2025-08-20 22:51:08,236 - __main__ - INFO - Trading environment setup completed
+2025-08-20 22:51:08,236 - __main__ - INFO - Creating trading agents...
+2025-08-20 22:51:08,239 - __main__ - INFO - Created 4 trading agents
+2025-08-20 22:51:08,239 - __main__ - INFO - Starting 3 trading rounds...
+2025-08-20 22:51:08,239 - __main__ - INFO - 
+=== TRADING ROUND 1 ===
+2025-08-20 22:51:08,246 - __main__ - INFO - Agent 31e21d03-ca6f-440c-802d-727ac84b079a received message: Market Data Update
+2025-08-20 22:51:18,257 - __main__ - INFO - 
+=== TRADING ROUND 2 ===
+2025-08-20 22:51:18,264 - __main__ - INFO - Agent 31e21d03-ca6f-440c-802d-727ac84b079a received message: Market Data Update
+2025-08-20 22:51:28,279 - __main__ - INFO - 
+=== TRADING ROUND 3 ===
+2025-08-20 22:51:28,286 - __main__ - INFO - Agent 31e21d03-ca6f-440c-802d-727ac84b079a received message: Market Data Update
+2025-08-20 22:51:38,287 - __main__ - INFO - Trading rounds completed
+2025-08-20 22:51:38,292 - __main__ - INFO - Cleaning up simulation resources...
+2025-08-20 22:51:38,293 - __main__ - INFO - Cleanup completed
