@@ -6,7 +6,7 @@ As of October 2025, uses the latest SDKs and models.
 """
 
 import asyncio
-from typing import Any, Dict, List, Optional, Literal
+from typing import Any, Dict, List, Optional, Literal, Union
 from abc import ABC, abstractmethod
 
 from loguru import logger
@@ -393,7 +393,7 @@ class MockLLMClient(LLMClient):
 
 
 def create_llm_client(
-    provider: Literal["openai", "anthropic", "openrouter", "mock"] = "mock",
+    config_or_provider: Union[Any, Literal["openai", "anthropic", "openrouter", "mock"]] = "mock",
     api_key: Optional[str] = None,
     model: Optional[str] = None,
     **kwargs
@@ -402,14 +402,46 @@ def create_llm_client(
     Factory function to create an LLM client.
     
     Args:
-        provider: LLM provider ("openai", "anthropic", "openrouter", or "mock")
-        api_key: API key for the provider
-        model: Model name (provider-specific)
+        config_or_provider: Either an LLMConfig object or provider string ("openai", "anthropic", "openrouter", or "mock")
+        api_key: API key for the provider (ignored if config object provided)
+        model: Model name (ignored if config object provided)
         **kwargs: Additional provider-specific arguments
         
     Returns:
         Configured LLM client instance
     """
+    # Check if first argument is a config object
+    if hasattr(config_or_provider, 'provider'):
+        # It's a config object
+        config = config_or_provider
+        provider = config.provider
+        
+        # Extract provider-specific settings
+        if provider == "openai":
+            api_key = config.openai_api_key
+            model = config.openai_model
+            kwargs.update({
+                "temperature": config.openai_temperature,
+                "max_tokens": config.openai_max_tokens,
+            })
+        elif provider == "anthropic":
+            api_key = config.anthropic_api_key
+            model = config.anthropic_model
+            kwargs.update({
+                "temperature": config.anthropic_temperature,
+                "max_tokens": config.anthropic_max_tokens,
+            })
+        elif provider == "openrouter":
+            api_key = config.openrouter_api_key
+            model = config.openrouter_model
+            kwargs.update({
+                "temperature": config.openrouter_temperature,
+                "max_tokens": config.openrouter_max_tokens,
+            })
+    else:
+        # It's a plain provider string
+        provider = config_or_provider
+    
     if provider == "openai":
         if not api_key:
             raise ValueError("OpenAI API key required")

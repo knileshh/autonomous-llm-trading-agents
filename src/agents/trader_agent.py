@@ -18,9 +18,9 @@ class TraderAgent(BaseAgent):
     Focuses on order execution, position sizing, and trade timing.
     """
     
-    def __init__(self, agent_id: Optional[str] = None, name: Optional[str] = None):
+    def __init__(self, agent_id: Optional[str] = None, name: Optional[str] = None, **kwargs):
         """Initialize the trader agent."""
-        super().__init__(agent_id, name or "TraderAgent")
+        super().__init__(agent_id, name or "TraderAgent", **kwargs)
         
         # Trading-specific attributes
         self.max_position_size = 1000000  # Maximum position size in USD

@@ -24,9 +24,9 @@ class MarketMonitor(BaseAgent):
     - Alert generation
     """
     
-    def __init__(self, agent_id: Optional[str] = None, name: Optional[str] = None):
+    def __init__(self, agent_id: Optional[str] = None, name: Optional[str] = None, **kwargs):
         """Initialize the market monitor agent."""
-        super().__init__(agent_id, name or "MarketMonitor")
+        super().__init__(agent_id, name or "MarketMonitor", **kwargs)
         
         # Monitoring configuration
         self.monitored_symbols = ["AAPL", "GOOGL", "MSFT", "TSLA", "AMZN", "SPY", "QQQ"]

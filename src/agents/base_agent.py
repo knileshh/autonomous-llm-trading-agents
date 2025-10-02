@@ -59,7 +59,8 @@ class BaseAgent(ABC):
         self, 
         agent_id: Optional[str] = None, 
         name: Optional[str] = None,
-        llm_client: Optional[Any] = None
+        llm_client: Optional[Any] = None,
+        portfolio_id: Optional[str] = None
     ):
         """
         Initialize the base agent.
@@ -68,6 +69,7 @@ class BaseAgent(ABC):
             agent_id: Unique agent identifier
             name: Human-readable agent name
             llm_client: Optional LLM client for reasoning (uses mock if not provided)
+            portfolio_id: Portfolio ID this agent is associated with
         """
         self.agent_id = agent_id or str(uuid.uuid4())
         self.name = name or f"{self.__class__.__name__}_{self.agent_id[:8]}"
@@ -75,6 +77,7 @@ class BaseAgent(ABC):
         self.created_at = datetime.now()
         self.last_decision = None
         self.decision_history: List[AgentDecision] = []
+        self.portfolio_id = portfolio_id  # Store portfolio ID
         
         # LLM client for reasoning (optional, uses mock by default)
         self.llm_client = llm_client
@@ -191,7 +194,8 @@ class BaseAgent(ABC):
         Returns:
             LLM response/reasoning
         """
-        logger.debug(f"LLM reasoning for {self.name}: {prompt[:100]}...")
+        logger.info(f"🤖 [{self.name}] LLM Reasoning Request:")
+        logger.info(f"   Prompt: {prompt[:200]}{'...' if len(prompt) > 200 else ''}")
         
         if self.llm_client:
             try:
@@ -203,14 +207,23 @@ class BaseAgent(ABC):
                     temperature=0.7,
                     max_tokens=1000,
                 )
+                
+                # Log the LLM's reasoning for explainability
+                logger.info(f"💡 [{self.name}] LLM Response:")
+                logger.info(f"   {response[:300]}{'...' if len(response) > 300 else ''}")
+                
                 return response
             except Exception as e:
-                logger.error(f"LLM reasoning error for {self.name}: {e}")
+                logger.error(f"❌ [{self.name}] LLM reasoning error: {e}")
                 # Fallback to mock response on error
-                return f"Mock response (LLM error): {prompt[:50]}..."
+                fallback = f"Mock response (LLM error): {prompt[:50]}..."
+                logger.warning(f"   Using fallback: {fallback}")
+                return fallback
         else:
             # Mock response when no LLM client configured
-            return f"Mock LLM response for: {prompt[:50]}..."
+            mock_response = f"Mock LLM response for: {prompt[:50]}..."
+            logger.warning(f"⚠️ [{self.name}] No LLM client - using mock: {mock_response}")
+            return mock_response
     
     def get_status(self) -> Dict[str, Any]:
         """Get current agent status information."""

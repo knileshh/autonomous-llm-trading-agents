@@ -1,5 +1,12 @@
 """
-Research Analyst Agent for market research and fundamental analysis.
+Research Analyst Age    def __init__(self, agent_id: Optional[str] = None, name: Optional[str] = None, **kwargs):
+        \"\"\"Initialize the research analyst agent.\"\"\"
+        super().__init__(agent_id, name or \"ResearchAnalyst\", **kwargs)
+        
+        # Research-specific attributes
+        self.research_reports: List[Dict[str, Any]] = []
+        self.watchlist: List[str] = [\"AAPL\", \"GOOGL\", \"MSFT\", \"TSLA\", \"AMZN\"]  # Default watchlist
+        self.analysis_history: Dict[str, List[Dict[str, Any]]] = {}arket research and fundamental analysis.
 
 This agent specializes in gathering and analyzing market information,
 company fundamentals, and economic indicators.
@@ -23,9 +30,9 @@ class ResearchAnalyst(BaseAgent):
     - Research report generation
     """
     
-    def __init__(self, agent_id: Optional[str] = None, name: Optional[str] = None):
+    def __init__(self, agent_id: Optional[str] = None, name: Optional[str] = None, **kwargs):
         """Initialize the research analyst agent."""
-        super().__init__(agent_id, name or "ResearchAnalyst")
+        super().__init__(agent_id, name or "ResearchAnalyst", **kwargs)
         
         # Research-specific attributes
         self.research_reports: List[Dict[str, Any]] = []

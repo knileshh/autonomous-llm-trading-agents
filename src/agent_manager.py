@@ -59,7 +59,9 @@ class AgentManager:
         agent_type: str, 
         agent_id: Optional[str] = None,
         name: Optional[str] = None,
-        config: Optional[Dict[str, Any]] = None
+        config: Optional[Dict[str, Any]] = None,
+        portfolio_id: Optional[str] = None,
+        llm_client: Optional[Any] = None
     ) -> str:
         """
         Create a new agent of the specified type.
@@ -69,6 +71,8 @@ class AgentManager:
             agent_id: Optional specific agent ID
             name: Optional agent name
             config: Optional agent configuration
+            portfolio_id: Optional portfolio ID to associate with the agent
+            llm_client: Optional LLM client for agent reasoning
             
         Returns:
             Agent ID of the created agent
@@ -81,9 +85,15 @@ class AgentManager:
         if agent_id in self.agents:
             raise ValueError(f"Agent with ID {agent_id} already exists")
         
-        # Create agent instance
+        # Create agent instance with portfolio_id and llm_client if provided
         agent_class = self.agent_types[agent_type]
-        agent = agent_class(agent_id=agent_id, name=name)
+        kwargs = {"agent_id": agent_id, "name": name}
+        if portfolio_id:
+            kwargs["portfolio_id"] = portfolio_id
+        if llm_client:
+            kwargs["llm_client"] = llm_client
+            
+        agent = agent_class(**kwargs)
         
         # Apply configuration if provided
         if config:

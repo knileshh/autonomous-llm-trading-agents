@@ -1,7 +1,7 @@
 """
 Main simulation runner for the LLM-Powered Autonomous Trading Agents project.
 
-This script demonstrates the complete trading agent ecosystem in action:
+This script orchestrates the complete trading agent ecosystem in action:
 - Initializes market simulator with synthetic assets
 - Creates multiple specialized trading agents
 - Runs coordinated trading simulation
@@ -14,6 +14,14 @@ from datetime import datetime
 from pathlib import Path
 import sys
 import json
+from typing import Any
+
+# Custom JSON encoder for datetime
+class DateTimeEncoder(json.JSONEncoder):
+    def default(self, obj: Any) -> Any:
+        if isinstance(obj, datetime):
+            return obj.isoformat()
+        return super().default(obj)
 
 # Add src to Python path for imports
 sys.path.insert(0, str(Path(__file__).parent / "src"))
@@ -24,6 +32,8 @@ try:
     from data_services import DataServices
     from portfolio_manager import PortfolioManager
     from communication_hub import CommunicationHub, MessageHandler, MessageType, MessagePriority
+    from config import AppConfig
+    from llm_client import create_llm_client
 except ImportError as e:
     # Fallback for development environment
     from src.agent_manager import AgentManager
@@ -31,6 +41,8 @@ except ImportError as e:
     from src.data_services import DataServices
     from src.portfolio_manager import PortfolioManager
     from src.communication_hub import CommunicationHub, MessageHandler, MessageType, MessagePriority
+    from src.config import AppConfig
+    from src.llm_client import create_llm_client
 
 
 # Configure logging to use standard library instead of loguru for compatibility
@@ -69,6 +81,14 @@ class TradingSimulation:
     
     def __init__(self):
         """Initialize the trading simulation."""
+        # Load configuration
+        self.config = AppConfig()
+        
+        # Initialize LLM client for agents
+        self.llm_client = create_llm_client(self.config.llm)
+        logger.info(f"Initialized LLM client: {self.config.llm.provider}")
+        
+        # Initialize core components
         self.agent_manager = AgentManager()
         self.market_simulator = MarketSimulator()
         self.data_services = DataServices()
@@ -96,15 +116,15 @@ class TradingSimulation:
         # 3. Setup portfolio manager
         await self.portfolio_manager.start()
         
-        # 4. Create portfolios for agents
-        portfolio_configs = [
-            ("trader_portfolio", 1000000, "Main Trading Portfolio"),
-            ("research_portfolio", 500000, "Research Analysis Portfolio"),
-            ("risk_portfolio", 100000, "Risk Management Portfolio"),
-        ]
-        
-        for portfolio_id, initial_cash, name in portfolio_configs:
-            self.portfolio_manager.create_portfolio(portfolio_id, initial_cash, name)
+        # 4. Create ONE shared portfolio for collaborative trading
+        # All agents work together on this single portfolio
+        # Only TraderAgent executes trades; others provide analysis/recommendations
+        self.portfolio_manager.create_portfolio(
+            portfolio_id="main_trading_portfolio",
+            initial_cash=1000000,  # $1M starting capital
+            name="Collaborative Multi-Agent Trading Portfolio"
+        )
+        logger.info("Created shared trading portfolio with $1,000,000 initial capital")
         
         # 5. Setup communication hub
         await self.communication_hub.start()
@@ -118,40 +138,52 @@ class TradingSimulation:
         """Create and configure trading agents."""
         logger.info("Creating trading agents...")
         
-        # Agent configurations
+        # Agent configurations - all work on ONE shared portfolio
+        # Roles:
+        #   - MarketMonitor: Observes market conditions, provides intelligence
+        #   - ResearchAnalyst: Analyzes stocks, provides recommendations
+        #   - RiskManager: Evaluates risk, validates proposed trades
+        #   - TraderAgent: ONLY agent that executes actual trades
         agent_configs = [
             {
                 "type": "market_monitor",
                 "name": "MarketMonitor_Alpha",
+                "portfolio_id": "main_trading_portfolio",
                 "config": {"monitored_symbols": self.trading_symbols}
             },
             {
                 "type": "research_analyst", 
                 "name": "ResearchAnalyst_Beta",
+                "portfolio_id": "main_trading_portfolio",
                 "config": {"watchlist": self.trading_symbols}
             },
             {
                 "type": "risk_manager",
-                "name": "RiskManager_Gamma", 
+                "name": "RiskManager_Gamma",
+                "portfolio_id": "main_trading_portfolio",
                 "config": {"max_portfolio_risk": 0.15}
             },
             {
                 "type": "trader",
                 "name": "TraderAgent_Delta",
+                "portfolio_id": "main_trading_portfolio",
                 "config": {"max_position_size": 100000}
             },
         ]
         
         agent_ids = []
         
-        # Create agents
+        # Create agents with LLM client
         for config in agent_configs:
             agent_id = await self.agent_manager.create_agent(
                 agent_type=config["type"],
                 name=config["name"],
-                config=config.get("config", {})
+                config=config.get("config", {}),
+                portfolio_id=config.get("portfolio_id"),  # Pass portfolio_id to agents
+                llm_client=self.llm_client  # Pass LLM client for real reasoning
             )
             agent_ids.append(agent_id)
+            logger.info(f"Created {config['name']} with portfolio {config.get('portfolio_id')}")
             
             # Register with communication hub
             handler = SimpleMessageHandler(agent_id)
@@ -227,8 +259,8 @@ class TradingSimulation:
                 if symbol and quantity > 0 and symbol in current_prices:
                     price = current_prices[symbol]
                     
-                    # Execute trade in appropriate portfolio
-                    portfolio_id = "trader_portfolio"  # Default portfolio
+                    # Execute trade in the shared portfolio
+                    portfolio_id = "main_trading_portfolio"  # Shared portfolio for all agents
                     
                     try:
                         trade_result = await self.portfolio_manager.execute_trade(
@@ -241,9 +273,11 @@ class TradingSimulation:
                         )
                         
                         if trade_result["success"]:
-                            logger.info(f"Executed {action} {quantity} {symbol} @ ${price:.2f}")
+                            logger.info(f"✅ TRADE EXECUTED: {action.upper()} {quantity} {symbol} @ ${price:.2f} = ${quantity * price:,.2f}")
+                            print(f"  💰 Trade: {action.upper()} {quantity} {symbol} @ ${price:.2f}")
                         else:
-                            logger.warning(f"Trade rejected: {trade_result['error']}")
+                            logger.warning(f"❌ TRADE REJECTED: {trade_result['error']}")
+                            print(f"  ⚠️  Trade rejected: {trade_result['error']}")
                             
                     except Exception as e:
                         logger.error(f"Error executing trade: {e}")
@@ -389,7 +423,7 @@ class TradingSimulation:
         
         # Write to JSON file
         with open(file_name, "w") as json_file:
-            json.dump(results_data, json_file, indent=4)
+            json.dump(results_data, json_file, indent=4, cls=DateTimeEncoder)
         
         logger.info(f"Simulation results exported to {file_name}")
     
@@ -492,8 +526,8 @@ async def main():
         print(f"\n✅ Environment ready with {len(agent_ids)} agents")
         print("🎯 Starting trading simulation...")
         
-        # Run trading simulation
-        await simulation.run_trading_rounds(rounds=3)
+        # Run trading simulation (1 round for quick testing)
+        await simulation.run_trading_rounds(rounds=1)
         
         # Display final results
         await simulation.display_final_results()
