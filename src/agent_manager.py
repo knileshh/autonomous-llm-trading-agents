@@ -165,7 +165,7 @@ class AgentManager:
             
             return {
                 "agent_id": agent_id,
-                "decision": decision.dict(),
+                "decision": decision.model_dump(),
                 "success": True,
             }
             

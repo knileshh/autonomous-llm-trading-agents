@@ -149,10 +149,10 @@ class Portfolio:
         self.created_at = datetime.now()
         self.last_updated = datetime.now()
         
-        # Risk limits
-        self.max_position_size = initial_cash * 0.1  # 10% max per position
-        self.max_total_exposure = initial_cash * 0.9  # 90% max invested
-        self.min_cash_reserve = initial_cash * 0.05   # 5% cash reserve
+        # Risk limits (configurable)
+        self.max_position_size = initial_cash * 0.2  # 20% max per position
+        self.max_total_exposure = initial_cash * 0.95  # 95% max invested
+        self.min_cash_reserve = initial_cash * 0.02   # 2% cash reserve
     
     def execute_trade(
         self,

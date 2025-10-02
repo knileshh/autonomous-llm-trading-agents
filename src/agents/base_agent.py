@@ -55,8 +55,20 @@ class BaseAgent(ABC):
     for agent lifecycle management, logging, and communication.
     """
     
-    def __init__(self, agent_id: Optional[str] = None, name: Optional[str] = None):
-        """Initialize the base agent."""
+    def __init__(
+        self, 
+        agent_id: Optional[str] = None, 
+        name: Optional[str] = None,
+        llm_client: Optional[Any] = None
+    ):
+        """
+        Initialize the base agent.
+        
+        Args:
+            agent_id: Unique agent identifier
+            name: Human-readable agent name
+            llm_client: Optional LLM client for reasoning (uses mock if not provided)
+        """
         self.agent_id = agent_id or str(uuid.uuid4())
         self.name = name or f"{self.__class__.__name__}_{self.agent_id[:8]}"
         self.state = AgentState.INACTIVE
@@ -64,8 +76,8 @@ class BaseAgent(ABC):
         self.last_decision = None
         self.decision_history: List[AgentDecision] = []
         
-        # TODO: Initialize LLM connection stub
-        self.llm_client = None  # Placeholder for LLM integration
+        # LLM client for reasoning (optional, uses mock by default)
+        self.llm_client = llm_client
         
         logger.info(f"Agent {self.name} initialized with ID: {self.agent_id}")
     
@@ -112,11 +124,15 @@ class BaseAgent(ABC):
             # Stage 3: Strategy Formation
             strategy_data = await self._form_strategy(analysis_data, context)
             
-            # Stage 4: Risk Assessment
+            # Stage 4: Risk Assessment  
             risk_data = await self._assess_risk(strategy_data, context)
             
-            # Stage 5: Execution Decision
-            execution_decision = await self._make_execution_decision(risk_data, context)
+            # Stage 5: Execution Decision - pass strategy data in context
+            execution_context = context.copy()
+            execution_context["info"] = info_data
+            execution_context["analysis"] = analysis_data
+            execution_context["strategy"] = strategy_data
+            execution_decision = await self._make_execution_decision(risk_data, execution_context)
             
             # Store decision
             self.last_decision = execution_decision
@@ -164,9 +180,9 @@ class BaseAgent(ABC):
     
     async def _llm_reasoning(self, prompt: str, context: Dict[str, Any]) -> str:
         """
-        LLM reasoning stub for decision making.
+        LLM reasoning for decision making.
         
-        TODO: Integrate with actual LLM API (OpenAI, Anthropic, etc.)
+        Uses the configured LLM client if available, otherwise returns mock response.
         
         Args:
             prompt: The reasoning prompt
@@ -175,11 +191,26 @@ class BaseAgent(ABC):
         Returns:
             LLM response/reasoning
         """
-        # Placeholder implementation
-        logger.debug(f"LLM reasoning for {self.name}: {prompt}")
+        logger.debug(f"LLM reasoning for {self.name}: {prompt[:100]}...")
         
-        # TODO: Replace with actual LLM call
-        return f"Mock LLM response for: {prompt[:50]}..."
+        if self.llm_client:
+            try:
+                # Use actual LLM client
+                system_prompt = f"You are {self.name}, a specialized trading agent. Provide concise, actionable insights."
+                response = await self.llm_client.generate(
+                    prompt=prompt,
+                    system_prompt=system_prompt,
+                    temperature=0.7,
+                    max_tokens=1000,
+                )
+                return response
+            except Exception as e:
+                logger.error(f"LLM reasoning error for {self.name}: {e}")
+                # Fallback to mock response on error
+                return f"Mock response (LLM error): {prompt[:50]}..."
+        else:
+            # Mock response when no LLM client configured
+            return f"Mock LLM response for: {prompt[:50]}..."
     
     def get_status(self) -> Dict[str, Any]:
         """Get current agent status information."""

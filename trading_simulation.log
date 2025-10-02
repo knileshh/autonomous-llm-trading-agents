@@ -16,3 +16,245 @@
 2025-08-20 22:51:38,287 - __main__ - INFO - Trading rounds completed
 2025-08-20 22:51:38,292 - __main__ - INFO - Cleaning up simulation resources...
 2025-08-20 22:51:38,293 - __main__ - INFO - Cleanup completed
+2025-10-02 22:22:00,538 - main - INFO - Trading Simulation initialized
+2025-10-02 22:22:00,539 - main - INFO - Setting up trading environment...
+2025-10-02 22:22:00,540 - main - INFO - Trading environment setup completed
+2025-10-02 22:22:00,540 - main - INFO - Creating trading agents...
+2025-10-02 22:22:00,544 - main - INFO - Created 4 trading agents
+2025-10-02 22:22:00,544 - main - INFO - Starting 3 trading rounds...
+2025-10-02 22:22:00,544 - main - INFO - 
+=== TRADING ROUND 1 ===
+2025-10-02 22:22:00,552 - main - INFO - Agent c288719b-b58e-4aa6-8554-47f49785ed90 received message: Market Data Update
+2025-10-02 22:22:02,507 - __main__ - INFO - Trading Simulation initialized
+2025-10-02 22:22:02,507 - __main__ - INFO - Setting up trading environment...
+2025-10-02 22:22:02,509 - __main__ - INFO - Trading environment setup completed
+2025-10-02 22:22:02,509 - __main__ - INFO - Creating trading agents...
+2025-10-02 22:22:02,512 - __main__ - INFO - Created 4 trading agents
+2025-10-02 22:22:02,512 - __main__ - INFO - Starting 3 trading rounds...
+2025-10-02 22:22:02,512 - __main__ - INFO - 
+=== TRADING ROUND 1 ===
+2025-10-02 22:22:02,520 - __main__ - INFO - Agent ed830ba7-63fb-4119-9b6a-2b68c67a315c received message: Market Data Update
+2025-10-02 22:22:10,568 - main - INFO - 
+=== TRADING ROUND 2 ===
+2025-10-02 22:22:10,572 - main - INFO - Agent c288719b-b58e-4aa6-8554-47f49785ed90 received message: Market Data Update
+2025-10-02 22:22:12,535 - __main__ - INFO - 
+=== TRADING ROUND 2 ===
+2025-10-02 22:22:12,540 - __main__ - INFO - Agent ed830ba7-63fb-4119-9b6a-2b68c67a315c received message: Market Data Update
+2025-10-02 22:22:20,588 - main - INFO - 
+=== TRADING ROUND 3 ===
+2025-10-02 22:22:20,593 - main - INFO - Agent c288719b-b58e-4aa6-8554-47f49785ed90 received message: Market Data Update
+2025-10-02 22:22:22,544 - __main__ - INFO - 
+=== TRADING ROUND 3 ===
+2025-10-02 22:22:22,549 - __main__ - INFO - Agent ed830ba7-63fb-4119-9b6a-2b68c67a315c received message: Market Data Update
+2025-10-02 22:22:30,606 - main - INFO - Trading rounds completed
+2025-10-02 22:22:30,609 - main - ERROR - Simulation error: Object of type datetime is not JSON serializable
+2025-10-02 22:22:30,609 - main - INFO - Cleaning up simulation resources...
+2025-10-02 22:22:30,612 - main - INFO - Cleanup completed
+2025-10-02 22:22:32,565 - __main__ - INFO - Trading rounds completed
+2025-10-02 22:22:32,568 - __main__ - ERROR - Simulation error: Object of type datetime is not JSON serializable
+2025-10-02 22:22:32,570 - __main__ - INFO - Cleaning up simulation resources...
+2025-10-02 22:22:32,571 - __main__ - INFO - Cleanup completed
+2025-10-02 22:22:51,551 - __main__ - INFO - Trading Simulation initialized
+2025-10-02 22:22:51,551 - __main__ - INFO - Setting up trading environment...
+2025-10-02 22:22:51,554 - __main__ - INFO - Trading environment setup completed
+2025-10-02 22:22:51,554 - __main__ - INFO - Creating trading agents...
+2025-10-02 22:22:51,557 - __main__ - INFO - Created 4 trading agents
+2025-10-02 22:22:51,557 - __main__ - INFO - Starting 3 trading rounds...
+2025-10-02 22:22:51,557 - __main__ - INFO - 
+=== TRADING ROUND 1 ===
+2025-10-02 22:22:51,564 - __main__ - INFO - Agent e4e9b0ad-ca98-4d27-8d9b-7660cb3c806d received message: Market Data Update
+2025-10-02 22:23:00,235 - main - INFO - Trading Simulation initialized
+2025-10-02 22:23:00,235 - main - INFO - Setting up trading environment...
+2025-10-02 22:23:00,236 - main - INFO - Trading environment setup completed
+2025-10-02 22:23:00,236 - main - INFO - Creating trading agents...
+2025-10-02 22:23:00,240 - main - INFO - Created 4 trading agents
+2025-10-02 22:23:00,241 - main - INFO - Starting 3 trading rounds...
+2025-10-02 22:23:00,241 - main - INFO - 
+=== TRADING ROUND 1 ===
+2025-10-02 22:23:00,245 - main - INFO - Agent b10e4b28-33de-4efb-b3f8-566244dd402a received message: Market Data Update
+2025-10-02 22:23:01,565 - __main__ - INFO - 
+=== TRADING ROUND 2 ===
+2025-10-02 22:23:01,569 - __main__ - INFO - Agent e4e9b0ad-ca98-4d27-8d9b-7660cb3c806d received message: Market Data Update
+2025-10-02 22:23:10,256 - main - INFO - 
+=== TRADING ROUND 2 ===
+2025-10-02 22:23:10,261 - main - INFO - Agent b10e4b28-33de-4efb-b3f8-566244dd402a received message: Market Data Update
+2025-10-02 22:23:11,578 - __main__ - INFO - 
+=== TRADING ROUND 3 ===
+2025-10-02 22:23:11,582 - __main__ - INFO - Agent e4e9b0ad-ca98-4d27-8d9b-7660cb3c806d received message: Market Data Update
+2025-10-02 22:23:20,264 - main - INFO - 
+=== TRADING ROUND 3 ===
+2025-10-02 22:23:20,269 - main - INFO - Agent b10e4b28-33de-4efb-b3f8-566244dd402a received message: Market Data Update
+2025-10-02 22:23:21,604 - __main__ - INFO - Trading rounds completed
+2025-10-02 22:23:21,609 - __main__ - ERROR - Simulation error: Object of type datetime is not JSON serializable
+2025-10-02 22:23:21,609 - __main__ - INFO - Cleaning up simulation resources...
+2025-10-02 22:23:21,611 - __main__ - INFO - Cleanup completed
+2025-10-02 22:23:30,282 - main - INFO - Trading rounds completed
+2025-10-02 22:23:30,286 - main - ERROR - Simulation error: Object of type datetime is not JSON serializable
+2025-10-02 22:23:30,287 - main - INFO - Cleaning up simulation resources...
+2025-10-02 22:23:30,288 - main - INFO - Cleanup completed
+2025-10-02 22:29:05,148 - __main__ - INFO - Trading Simulation initialized
+2025-10-02 22:29:05,148 - __main__ - INFO - Setting up trading environment...
+2025-10-02 22:29:05,150 - __main__ - INFO - Trading environment setup completed
+2025-10-02 22:29:05,150 - __main__ - INFO - Creating trading agents...
+2025-10-02 22:29:05,153 - __main__ - INFO - Created 4 trading agents
+2025-10-02 22:29:05,154 - __main__ - INFO - Starting 3 trading rounds...
+2025-10-02 22:29:05,154 - __main__ - INFO - 
+=== TRADING ROUND 1 ===
+2025-10-02 22:29:05,160 - __main__ - INFO - Agent 2e0444ca-4eb9-4db6-a835-855a08796cfe received message: Market Data Update
+2025-10-02 22:29:15,170 - __main__ - INFO - 
+=== TRADING ROUND 2 ===
+2025-10-02 22:29:15,174 - __main__ - INFO - Agent 2e0444ca-4eb9-4db6-a835-855a08796cfe received message: Market Data Update
+2025-10-02 22:29:25,188 - __main__ - INFO - 
+=== TRADING ROUND 3 ===
+2025-10-02 22:29:25,192 - __main__ - INFO - Agent 2e0444ca-4eb9-4db6-a835-855a08796cfe received message: Market Data Update
+2025-10-02 22:29:35,213 - __main__ - INFO - Trading rounds completed
+2025-10-02 22:29:35,217 - __main__ - ERROR - Simulation error: Object of type datetime is not JSON serializable
+2025-10-02 22:29:35,217 - __main__ - INFO - Cleaning up simulation resources...
+2025-10-02 22:29:35,217 - __main__ - INFO - Cleanup completed
+2025-10-02 23:26:41,037 - __main__ - INFO - Trading Simulation initialized
+2025-10-02 23:26:41,037 - __main__ - INFO - Setting up trading environment...
+2025-10-02 23:26:41,039 - __main__ - INFO - Trading environment setup completed
+2025-10-02 23:26:41,039 - __main__ - INFO - Creating trading agents...
+2025-10-02 23:26:41,043 - __main__ - INFO - Created 4 trading agents
+2025-10-02 23:26:41,044 - __main__ - INFO - Starting 3 trading rounds...
+2025-10-02 23:26:41,044 - __main__ - INFO - 
+=== TRADING ROUND 1 ===
+2025-10-02 23:26:41,050 - __main__ - INFO - Agent d09f6b8f-d5ad-4a27-9929-36c59b886ea6 received message: Market Data Update
+2025-10-02 23:26:51,064 - __main__ - INFO - 
+=== TRADING ROUND 2 ===
+2025-10-02 23:26:51,069 - __main__ - INFO - Agent d09f6b8f-d5ad-4a27-9929-36c59b886ea6 received message: Market Data Update
+2025-10-02 23:27:01,082 - __main__ - INFO - 
+=== TRADING ROUND 3 ===
+2025-10-02 23:27:01,086 - __main__ - INFO - Agent d09f6b8f-d5ad-4a27-9929-36c59b886ea6 received message: Market Data Update
+2025-10-02 23:27:11,102 - __main__ - INFO - Trading rounds completed
+2025-10-02 23:27:11,106 - __main__ - ERROR - Simulation error: Object of type datetime is not JSON serializable
+2025-10-02 23:27:11,106 - __main__ - INFO - Cleaning up simulation resources...
+2025-10-02 23:27:11,107 - __main__ - INFO - Cleanup completed
+2025-10-02 23:42:11,301 - __main__ - INFO - Trading Simulation initialized
+2025-10-02 23:42:11,301 - __main__ - INFO - Setting up trading environment...
+2025-10-02 23:42:11,303 - __main__ - INFO - Trading environment setup completed
+2025-10-02 23:42:11,303 - __main__ - INFO - Creating trading agents...
+2025-10-02 23:42:11,306 - __main__ - INFO - Created 4 trading agents
+2025-10-02 23:42:11,306 - __main__ - INFO - Starting 3 trading rounds...
+2025-10-02 23:42:11,306 - __main__ - INFO - 
+=== TRADING ROUND 1 ===
+2025-10-02 23:42:11,314 - __main__ - INFO - Agent a33816af-e960-42b8-84ae-b014d44fe92f received message: Market Data Update
+2025-10-02 23:42:21,310 - __main__ - INFO - 
+=== TRADING ROUND 2 ===
+2025-10-02 23:42:21,315 - __main__ - INFO - Agent a33816af-e960-42b8-84ae-b014d44fe92f received message: Market Data Update
+2025-10-02 23:42:31,326 - __main__ - INFO - 
+=== TRADING ROUND 3 ===
+2025-10-02 23:42:31,331 - __main__ - INFO - Agent a33816af-e960-42b8-84ae-b014d44fe92f received message: Market Data Update
+2025-10-02 23:42:41,356 - __main__ - INFO - Trading rounds completed
+2025-10-02 23:42:41,359 - __main__ - ERROR - Simulation error: Object of type datetime is not JSON serializable
+2025-10-02 23:42:41,360 - __main__ - INFO - Cleaning up simulation resources...
+2025-10-02 23:42:41,361 - __main__ - INFO - Cleanup completed
+2025-10-02 23:49:47,079 - __main__ - INFO - Trading Simulation initialized
+2025-10-02 23:49:47,079 - __main__ - INFO - Setting up trading environment...
+2025-10-02 23:49:47,082 - __main__ - INFO - Trading environment setup completed
+2025-10-02 23:49:47,082 - __main__ - INFO - Creating trading agents...
+2025-10-02 23:49:47,085 - __main__ - INFO - Created 4 trading agents
+2025-10-02 23:49:47,086 - __main__ - INFO - Starting 3 trading rounds...
+2025-10-02 23:49:47,086 - __main__ - INFO - 
+=== TRADING ROUND 1 ===
+2025-10-02 23:49:47,091 - __main__ - INFO - Agent da3fa619-42e5-450d-b926-561994494886 received message: Market Data Update
+2025-10-02 23:49:57,096 - __main__ - INFO - 
+=== TRADING ROUND 2 ===
+2025-10-02 23:49:57,101 - __main__ - INFO - Agent da3fa619-42e5-450d-b926-561994494886 received message: Market Data Update
+2025-10-02 23:50:07,102 - __main__ - INFO - 
+=== TRADING ROUND 3 ===
+2025-10-02 23:50:07,106 - __main__ - INFO - Agent da3fa619-42e5-450d-b926-561994494886 received message: Market Data Update
+2025-10-02 23:50:17,102 - __main__ - INFO - Trading rounds completed
+2025-10-02 23:50:17,106 - __main__ - ERROR - Simulation error: Object of type datetime is not JSON serializable
+2025-10-02 23:50:17,106 - __main__ - INFO - Cleaning up simulation resources...
+2025-10-02 23:50:17,109 - __main__ - INFO - Cleanup completed
+2025-10-03 00:09:26,460 - __main__ - INFO - Trading Simulation initialized
+2025-10-03 00:09:26,460 - __main__ - INFO - Setting up trading environment...
+2025-10-03 00:09:26,463 - __main__ - INFO - Trading environment setup completed
+2025-10-03 00:09:26,464 - __main__ - INFO - Creating trading agents...
+2025-10-03 00:09:26,467 - __main__ - INFO - Created 4 trading agents
+2025-10-03 00:09:26,467 - __main__ - INFO - Starting 3 trading rounds...
+2025-10-03 00:09:26,467 - __main__ - INFO - 
+=== TRADING ROUND 1 ===
+2025-10-03 00:09:26,472 - __main__ - INFO - Agent 2e7101b1-37d5-4e8d-8ffc-be8c8650dfe8 received message: Market Data Update
+2025-10-03 00:09:31,269 - __main__ - INFO - Cleaning up simulation resources...
+2025-10-03 00:09:31,271 - __main__ - INFO - Cleanup completed
+2025-10-03 00:12:42,175 - __main__ - INFO - Trading Simulation initialized
+2025-10-03 00:12:42,175 - __main__ - INFO - Setting up trading environment...
+2025-10-03 00:12:42,178 - __main__ - INFO - Trading environment setup completed
+2025-10-03 00:12:42,178 - __main__ - INFO - Creating trading agents...
+2025-10-03 00:12:42,181 - __main__ - INFO - Created 4 trading agents
+2025-10-03 00:12:42,181 - __main__ - INFO - Starting 3 trading rounds...
+2025-10-03 00:12:42,182 - __main__ - INFO - 
+=== TRADING ROUND 1 ===
+2025-10-03 00:12:42,186 - __main__ - INFO - Agent 43e1a8c1-7536-4953-99ba-ce2dfe63de8f received message: Market Data Update
+2025-10-03 00:12:52,198 - __main__ - INFO - 
+=== TRADING ROUND 2 ===
+2025-10-03 00:12:52,203 - __main__ - INFO - Agent 43e1a8c1-7536-4953-99ba-ce2dfe63de8f received message: Market Data Update
+2025-10-03 00:13:02,219 - __main__ - INFO - 
+=== TRADING ROUND 3 ===
+2025-10-03 00:13:02,224 - __main__ - INFO - Agent 43e1a8c1-7536-4953-99ba-ce2dfe63de8f received message: Market Data Update
+2025-10-03 00:13:12,237 - __main__ - INFO - Trading rounds completed
+2025-10-03 00:13:12,240 - __main__ - ERROR - Simulation error: Object of type datetime is not JSON serializable
+2025-10-03 00:13:12,240 - __main__ - INFO - Cleaning up simulation resources...
+2025-10-03 00:13:12,241 - __main__ - INFO - Cleanup completed
+2025-10-03 00:16:06,875 - __main__ - INFO - Trading Simulation initialized
+2025-10-03 00:16:06,876 - __main__ - INFO - Setting up trading environment...
+2025-10-03 00:16:06,878 - __main__ - INFO - Trading environment setup completed
+2025-10-03 00:16:06,878 - __main__ - INFO - Creating trading agents...
+2025-10-03 00:16:06,880 - __main__ - INFO - Created 4 trading agents
+2025-10-03 00:16:06,882 - __main__ - INFO - Starting 3 trading rounds...
+2025-10-03 00:16:06,882 - __main__ - INFO - 
+=== TRADING ROUND 1 ===
+2025-10-03 00:16:06,886 - __main__ - INFO - Agent b6d0b269-acd5-4385-979b-998fb96a484b received message: Market Data Update
+2025-10-03 00:16:16,896 - __main__ - INFO - 
+=== TRADING ROUND 2 ===
+2025-10-03 00:16:16,900 - __main__ - INFO - Agent b6d0b269-acd5-4385-979b-998fb96a484b received message: Market Data Update
+2025-10-03 00:16:26,908 - __main__ - INFO - 
+=== TRADING ROUND 3 ===
+2025-10-03 00:16:26,913 - __main__ - INFO - Agent b6d0b269-acd5-4385-979b-998fb96a484b received message: Market Data Update
+2025-10-03 00:16:36,921 - __main__ - INFO - Trading rounds completed
+2025-10-03 00:16:36,924 - __main__ - ERROR - Simulation error: Object of type datetime is not JSON serializable
+2025-10-03 00:16:36,924 - __main__ - INFO - Cleaning up simulation resources...
+2025-10-03 00:16:36,926 - __main__ - INFO - Cleanup completed
+2025-10-03 00:17:57,596 - __main__ - INFO - Trading Simulation initialized
+2025-10-03 00:17:57,596 - __main__ - INFO - Setting up trading environment...
+2025-10-03 00:17:57,598 - __main__ - INFO - Trading environment setup completed
+2025-10-03 00:17:57,598 - __main__ - INFO - Creating trading agents...
+2025-10-03 00:17:57,602 - __main__ - INFO - Created 4 trading agents
+2025-10-03 00:17:57,602 - __main__ - INFO - Starting 3 trading rounds...
+2025-10-03 00:17:57,602 - __main__ - INFO - 
+=== TRADING ROUND 1 ===
+2025-10-03 00:17:57,605 - __main__ - INFO - Executed buy 277 AAPL @ $180.00
+2025-10-03 00:17:57,608 - __main__ - INFO - Agent e1947564-e3b4-4866-bd07-a30962f86be9 received message: Market Data Update
+2025-10-03 00:18:07,622 - __main__ - INFO - 
+=== TRADING ROUND 2 ===
+2025-10-03 00:18:07,627 - __main__ - INFO - Agent e1947564-e3b4-4866-bd07-a30962f86be9 received message: Market Data Update
+2025-10-03 00:18:17,642 - __main__ - INFO - 
+=== TRADING ROUND 3 ===
+2025-10-03 00:18:17,646 - __main__ - INFO - Agent e1947564-e3b4-4866-bd07-a30962f86be9 received message: Market Data Update
+2025-10-03 00:18:27,665 - __main__ - INFO - Trading rounds completed
+2025-10-03 00:18:27,670 - __main__ - ERROR - Simulation error: Object of type datetime is not JSON serializable
+2025-10-03 00:18:27,670 - __main__ - INFO - Cleaning up simulation resources...
+2025-10-03 00:18:27,671 - __main__ - INFO - Cleanup completed
+2025-10-03 00:19:15,662 - __main__ - INFO - Trading Simulation initialized
+2025-10-03 00:19:15,662 - __main__ - INFO - Setting up trading environment...
+2025-10-03 00:19:15,664 - __main__ - INFO - Trading environment setup completed
+2025-10-03 00:19:15,664 - __main__ - INFO - Creating trading agents...
+2025-10-03 00:19:15,667 - __main__ - INFO - Created 4 trading agents
+2025-10-03 00:19:15,667 - __main__ - INFO - Starting 3 trading rounds...
+2025-10-03 00:19:15,667 - __main__ - INFO - 
+=== TRADING ROUND 1 ===
+2025-10-03 00:19:15,671 - __main__ - INFO - Executed buy 277 AAPL @ $180.00
+2025-10-03 00:19:15,674 - __main__ - INFO - Agent d08779db-11ee-47f2-b5ed-effa57e08135 received message: Market Data Update
+2025-10-03 00:19:25,664 - __main__ - INFO - 
+=== TRADING ROUND 2 ===
+2025-10-03 00:19:25,667 - __main__ - INFO - Executed buy 277 AAPL @ $180.00
+2025-10-03 00:19:25,669 - __main__ - INFO - Agent d08779db-11ee-47f2-b5ed-effa57e08135 received message: Market Data Update
+2025-10-03 00:19:35,672 - __main__ - INFO - 
+=== TRADING ROUND 3 ===
+2025-10-03 00:19:35,677 - __main__ - INFO - Agent d08779db-11ee-47f2-b5ed-effa57e08135 received message: Market Data Update
+2025-10-03 00:19:45,684 - __main__ - INFO - Trading rounds completed
+2025-10-03 00:19:45,687 - __main__ - ERROR - Simulation error: Object of type datetime is not JSON serializable
+2025-10-03 00:19:45,687 - __main__ - INFO - Cleaning up simulation resources...
+2025-10-03 00:19:45,689 - __main__ - INFO - Cleanup completed

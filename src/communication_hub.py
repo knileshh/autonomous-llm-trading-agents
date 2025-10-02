@@ -13,7 +13,8 @@ from enum import Enum
 from typing import Any, Dict, List, Optional, Set, Callable
 
 from loguru import logger
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
+from typing import ClassVar
 
 
 class MessageType(Enum):
@@ -50,8 +51,7 @@ class Message(BaseModel):
     requires_response: bool = False
     in_response_to: Optional[str] = None
     
-    class Config:
-        use_enum_values = True
+    model_config: ClassVar = ConfigDict(use_enum_values=True)
 
 
 class MessageHandler:
@@ -427,7 +427,7 @@ class CommunicationHub:
                 message.sender_id == agent_id or 
                 message.recipient_id is None):  # Include broadcasts
                 
-                agent_messages.append(message.dict())
+                agent_messages.append(message.model_dump())
                 
                 if len(agent_messages) >= count:
                     break
@@ -440,7 +440,7 @@ class CommunicationHub:
             return []
         
         recent_messages = self.channels[channel_name].get_recent_messages(count)
-        return [msg.dict() for msg in recent_messages]
+        return [msg.model_dump() for msg in recent_messages]
     
     async def coordinate_agents(
         self,
