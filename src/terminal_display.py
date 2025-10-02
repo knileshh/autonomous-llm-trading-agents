@@ -138,51 +138,69 @@ class TerminalDisplay:
             
             self.console.print(pos_table)
     
-    def show_agent_decisions(self, agent_results: Dict[str, Any]):
-        """Display agent decisions in a table."""
+    def show_agent_decisions(self, agent_results: Dict[str, Any], agent_names: Dict[str, str] = None):
+        """Display agent decisions in a table with full reasoning.
+        
+        Args:
+            agent_results: Dictionary of agent results
+            agent_names: Optional dictionary mapping agent_id to agent_name
+        """
         table = Table(
-            title="[bold cyan]🤖 Agent Decisions[/bold cyan]",
+            title="[bold cyan]🤖 Agent Decisions & Reasoning[/bold cyan]",
             box=box.ROUNDED,
             show_header=True,
-            header_style="bold magenta"
+            header_style="bold magenta",
+            show_lines=True  # Show lines between rows for better readability
         )
         
-        table.add_column("Agent", style="cyan", justify="left", width=25)
-        table.add_column("Decision", style="white", justify="left", width=50)
-        table.add_column("Confidence", justify="right")
+        table.add_column("Agent", style="cyan", justify="left", width=22)
+        table.add_column("Decision & Reasoning", style="white", justify="left", width=80)
+        table.add_column("Confidence", justify="center", width=10)
         
         for agent_id, result in agent_results.items():
+            # Get agent name from provided mapping or extract from ID
+            if agent_names and agent_id in agent_names:
+                agent_name = agent_names[agent_id]
+            else:
+                # Fallback: try to extract name from ID or use the result
+                agent_name = agent_id.split('-')[0] if '-' in agent_id else agent_id
+            
             if result.get("success"):
                 decision = result.get("decision", {})
                 reasoning = decision.get("reasoning", "No reasoning provided")
                 confidence = decision.get("confidence", 0)
                 
-                # Truncate reasoning if too long
-                if len(reasoning) > 50:
-                    reasoning = reasoning[:47] + "..."
+                # Don't truncate - show full reasoning for better understanding
+                # Add line breaks for very long text to improve readability
+                if len(reasoning) > 200:
+                    # Break into multiple lines at sentence boundaries
+                    words = reasoning.split('. ')
+                    formatted_reasoning = '.\n'.join(words)
+                else:
+                    formatted_reasoning = reasoning
                 
                 # Color confidence based on level
                 if confidence >= 0.8:
                     conf_style = "green"
+                    conf_emoji = "✅"
                 elif confidence >= 0.6:
                     conf_style = "yellow"
+                    conf_emoji = "⚠️"
                 else:
                     conf_style = "red"
-                
-                agent_name = agent_id.split('-')[0] if '-' in agent_id else agent_id
+                    conf_emoji = "❌"
                 
                 table.add_row(
                     f"[bold]{agent_name}[/bold]",
-                    reasoning,
-                    f"[{conf_style}]{confidence:.0%}[/{conf_style}]"
+                    formatted_reasoning,
+                    f"[{conf_style}]{conf_emoji}\n{confidence:.0%}[/{conf_style}]"
                 )
             else:
-                agent_name = agent_id.split('-')[0] if '-' in agent_id else agent_id
                 error = result.get('error', 'Unknown error')
                 table.add_row(
                     f"[bold]{agent_name}[/bold]",
                     f"[red]ERROR: {error}[/red]",
-                    "[red]N/A[/red]"
+                    "[red]❌\nN/A[/red]"
                 )
         
         self.console.print(table)

@@ -316,10 +316,14 @@ class TradingSimulation:
         # Show current market prices
         self.display.show_market_prices(market_data["prices"], market_data["price_changes"])
         
-        # Show agent decisions
+        # Show agent decisions with proper names
         agent_results = results.get("agent_results", {})
         if agent_results:
-            self.display.show_agent_decisions(agent_results)
+            # Create mapping of agent_id to agent_name
+            agent_names = {agent_id: self.agent_manager.agents[agent_id].name 
+                          for agent_id in agent_results.keys() 
+                          if agent_id in self.agent_manager.agents}
+            self.display.show_agent_decisions(agent_results, agent_names)
         
         # Show portfolio summary
         portfolio_summary = self.portfolio_manager.get_all_portfolios_summary(market_data["prices"])
