@@ -34,6 +34,7 @@ try:
     from communication_hub import CommunicationHub, MessageHandler, MessageType, MessagePriority
     from config import AppConfig
     from llm_client import create_llm_client
+    from terminal_display import TerminalDisplay
 except ImportError as e:
     # Fallback for development environment
     from src.agent_manager import AgentManager
@@ -43,6 +44,7 @@ except ImportError as e:
     from src.communication_hub import CommunicationHub, MessageHandler, MessageType, MessagePriority
     from src.config import AppConfig
     from src.llm_client import create_llm_client
+    from src.terminal_display import TerminalDisplay
 
 
 # Configure logging to use standard library instead of loguru for compatibility
@@ -83,6 +85,9 @@ class TradingSimulation:
         """Initialize the trading simulation."""
         # Load configuration
         self.config = AppConfig()
+        
+        # Initialize terminal display
+        self.display = TerminalDisplay()
         
         # Initialize LLM client for agents
         self.llm_client = create_llm_client(self.config.llm)
@@ -277,7 +282,8 @@ class TradingSimulation:
                         )
                         
                         if trade_result["success"]:
-                            logger.info(f"✅ TRADE EXECUTED: {action.upper()} {quantity} {symbol} @ ${price:.2f} = ${quantity * price:,.2f}")
+                            # Use Rich display for trade execution
+                            self.display.show_trade_execution(action, quantity, symbol, price)
                             print(f"  💰 Trade: {action.upper()} {quantity} {symbol} @ ${price:.2f}")
                         else:
                             logger.warning(f"❌ TRADE REJECTED: {trade_result['error']}")
@@ -303,101 +309,47 @@ class TradingSimulation:
         )
     
     def _display_round_results(self, round_num: int, results: dict, market_data: dict):
-        """Display results from a trading round."""
-        print(f"\n{'='*60}")
-        print(f"ROUND {round_num} RESULTS")
-        print(f"{'='*60}")
+        """Display results from a trading round using Rich formatting."""
+        # Show round header
+        self.display.show_round_header(round_num, 3)  # Assuming 3 total rounds
         
-        # Market status
-        print(f"\nMarket Status:")
-        print(f"  Market Open: {market_data['market_open']}")
-        print(f"  Market Sentiment: {market_data['market_sentiment']:.2f}")
-        print(f"  Volatility Regime: {market_data['volatility_regime']:.2f}")
-        print(f"  Active Events: {market_data['active_events']}")
+        # Show current market prices
+        self.display.show_market_prices(market_data["prices"], market_data["price_changes"])
         
-        # Current prices
-        print(f"\nCurrent Prices:")
-        for symbol, price in market_data["prices"].items():
-            change = market_data["price_changes"].get(symbol, 0)
-            change_pct = change * 100
-            change_str = f"{change_pct:+.1f}%" if change != 0 else "0.0%"
-            print(f"  {symbol}: ${price:.2f} ({change_str})")
-        
-        # Agent decisions
-        print(f"\nAgent Decisions:")
+        # Show agent decisions
         agent_results = results.get("agent_results", {})
-        for agent_id, result in agent_results.items():
-            if result.get("success"):
-                decision = result.get("decision", {})
-                reasoning = decision.get("reasoning", "No reasoning provided")
-                confidence = decision.get("confidence", 0)
-                print(f"  {agent_id}: {reasoning[:80]}... (confidence: {confidence:.1%})")
-            else:
-                print(f"  {agent_id}: ERROR - {result.get('error', 'Unknown error')}")
+        if agent_results:
+            self.display.show_agent_decisions(agent_results)
         
-        # Portfolio summary
+        # Show portfolio summary
         portfolio_summary = self.portfolio_manager.get_all_portfolios_summary(market_data["prices"])
-        print(f"\nPortfolio Summary:")
         for portfolio_id, portfolio_data in portfolio_summary["portfolios"].items():
-            perf = portfolio_data["performance"]
-            print(f"  {portfolio_id}:")
-            print(f"    Value: ${perf['current_value']:,.2f}")
-            print(f"    P&L: ${perf['total_pnl']:,.2f} ({perf['total_return_pct']:+.1f}%)")
-            print(f"    Cash: ${perf['cash_position']:,.2f} ({perf['cash_percentage']:.1f}%)")
+            self.display.show_portfolio_summary(portfolio_data, market_data["prices"])
     
     async def display_final_results(self):
-        """Display final simulation results."""
-        print(f"\n{'='*80}")
-        print("FINAL SIMULATION RESULTS")
-        print(f"{'='*80}")
-        
+        """Display final simulation results using Rich formatting."""
         # Get final market state
         market_data = self.market_simulator.get_market_data()
         
         # Portfolio performance
         portfolio_summary = self.portfolio_manager.get_all_portfolios_summary(market_data["prices"])
         
-        print(f"\nFinal Portfolio Performance:")
-        total_value = 0
-        total_pnl = 0
-        
-        for portfolio_id, portfolio_data in portfolio_summary["portfolios"].items():
-            perf = portfolio_data["performance"]
-            total_value += perf["current_value"]
-            total_pnl += perf["total_pnl"]
-            
-            print(f"\n{portfolio_id}:")
-            print(f"  Initial Value: ${perf['initial_value']:,.2f}")
-            print(f"  Final Value: ${perf['current_value']:,.2f}")
-            print(f"  Total Return: {perf['total_return_pct']:+.2f}%")
-            print(f"  Total P&L: ${perf['total_pnl']:,.2f}")
-            print(f"  Trades Executed: {perf['total_trades']}")
-            print(f"  Fees Paid: ${perf['total_fees']:.2f}")
-            
-            # Position details
-            positions = portfolio_data.get("positions", {})
-            active_positions = {k: v for k, v in positions.items() if v["quantity"] != 0}
-            if active_positions:
-                print(f"  Active Positions:")
-                for symbol, pos in active_positions.items():
-                    print(f"    {symbol}: {pos['quantity']} shares @ ${pos['average_price']:.2f}")
-                    print(f"      P&L: ${pos['total_pnl']:,.2f}")
-        
-        print(f"\nOverall Performance:")
-        print(f"  Total Portfolio Value: ${total_value:,.2f}")
-        print(f"  Total P&L: ${total_pnl:,.2f}")
-        
         # Agent statistics
         agent_list = await self.agent_manager.list_agents()
-        print(f"\nAgent Performance:")
-        for agent in agent_list:
-            print(f"  {agent['name']} ({agent['type']}):")
-            print(f"    Decisions Made: {agent['decisions_made']}")
-            print(f"    State: {agent['state']}")
         
         # Communication statistics
         hub_status = self.communication_hub.get_hub_status()
-        print(f"\nCommunication Statistics:")
+        
+        # Market statistics
+        market_stats = {
+            "prices": market_data["prices"],
+            "total_assets": len(market_data["prices"]),
+            "market_events": market_data.get("active_events", 0),
+            "final_sentiment": market_data.get("market_sentiment", 0)
+        }
+        
+        # Display everything with Rich
+        self.display.show_final_results(portfolio_summary, agent_list, hub_status, market_stats)
         print(f"  Messages Exchanged: {hub_status['total_messages']}")
         print(f"  Active Channels: {hub_status['active_channels']}")
         print(f"  Registered Agents: {hub_status['registered_agents']}")
@@ -514,11 +466,11 @@ class TradingSimulation:
 
 async def main():
     """Main simulation entry point."""
-    print("🤖 LLM-Powered Autonomous Trading Agents Simulation")
-    print("=" * 60)
-    print("Initializing synthetic market environment...")
-    
     simulation = TradingSimulation()
+    
+    # Show welcome banner
+    simulation.display.show_banner()
+    simulation.display.show_info("Initializing synthetic market environment...")
     
     try:
         # Setup environment
@@ -527,8 +479,8 @@ async def main():
         # Create agents
         agent_ids = await simulation.create_agents()
         
-        print(f"\n✅ Environment ready with {len(agent_ids)} agents")
-        print("🎯 Starting trading simulation...")
+        simulation.display.show_success(f"Environment ready with {len(agent_ids)} agents")
+        simulation.display.show_info("Starting trading simulation...")
         
         # Run trading simulation (3 rounds to see price movements and P&L)
         await simulation.run_trading_rounds(rounds=3)
@@ -539,17 +491,14 @@ async def main():
         # Save detailed results to file
         await simulation.save_results_to_file()
         
-        print("\n✅ Simulation completed successfully!")
-        
     except KeyboardInterrupt:
-        print("\n⚠️ Simulation interrupted by user")
+        simulation.display.show_error("Simulation interrupted by user")
     except Exception as e:
-        print(f"\n❌ Simulation failed: {e}")
+        simulation.display.show_error(f"Simulation failed: {e}")
         logger.error(f"Simulation error: {e}")
     finally:
         # Cleanup
         await simulation.cleanup()
-        print("👋 Goodbye!")
 
 
 if __name__ == "__main__":
