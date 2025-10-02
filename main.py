@@ -209,6 +209,10 @@ class TradingSimulation:
         for round_num in range(1, rounds + 1):
             logger.info(f"\n=== TRADING ROUND {round_num} ===")
             
+            # Advance market simulation time between rounds to create price movements
+            if round_num > 1:
+                await self.market_simulator.advance_time(minutes=120)  # Advance 2 hours between rounds for more volatility
+            
             # Get current market data
             market_data = self.market_simulator.get_market_data()
             comprehensive_data = await self.data_services.get_comprehensive_data(self.trading_symbols)
@@ -526,8 +530,8 @@ async def main():
         print(f"\n✅ Environment ready with {len(agent_ids)} agents")
         print("🎯 Starting trading simulation...")
         
-        # Run trading simulation (1 round for quick testing)
-        await simulation.run_trading_rounds(rounds=1)
+        # Run trading simulation (3 rounds to see price movements and P&L)
+        await simulation.run_trading_rounds(rounds=3)
         
         # Display final results
         await simulation.display_final_results()

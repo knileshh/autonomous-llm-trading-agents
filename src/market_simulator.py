@@ -177,6 +177,18 @@ class MarketSimulator:
         self.is_running = False
         logger.info("Market simulation stopped")
     
+    async def advance_time(self, minutes: int = 60) -> None:
+        """Manually advance simulation time and update prices.
+        
+        Args:
+            minutes: Number of minutes to advance (default: 60 for 1 hour between trading rounds)
+        """
+        for _ in range(minutes):
+            self.current_time += timedelta(minutes=1)
+            # Always update prices for demonstration, regardless of market hours
+            await self._update_all_prices()
+        logger.info(f"Advanced simulation by {minutes} minutes, prices updated")
+    
     async def _price_update_loop(self) -> None:
         """Main price update loop."""
         while self.is_running:
@@ -247,7 +259,7 @@ class MarketSimulator:
             return np.array([])
         
         # Generate independent random returns
-        base_returns = np.random.normal(0, 0.001, n_assets)  # ~0.1% per minute std
+        base_returns = np.random.normal(0, 0.003, n_assets)  # ~0.3% per minute std (more volatile for demo)
         
         # Apply correlation if matrix exists
         if self.correlation_matrix is not None and self.correlation_matrix.shape[0] == n_assets:

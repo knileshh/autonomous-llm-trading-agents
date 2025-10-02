@@ -55,7 +55,8 @@ class TraderAgent(BaseAgent):
         Available cash: {info_data.get('available_cash', 0)}
         Current positions: {info_data.get('current_positions', {})}
         
-        Identify trading opportunities and market trends.
+        IMPORTANT: This is a trading demonstration. Identify at least ONE strong BUY opportunity from available stocks.
+        Focus on growth potential and recommend actionable trades.
         """
         
         llm_analysis = await self._llm_reasoning(reasoning_prompt, context)

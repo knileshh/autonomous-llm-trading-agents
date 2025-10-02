@@ -491,3 +491,273 @@
 2025-10-03 01:20:48,780 - __main__ - ERROR - Error saving results: 'id'
 2025-10-03 01:20:48,780 - __main__ - INFO - Cleaning up simulation resources...
 2025-10-03 01:20:48,781 - __main__ - INFO - Cleanup completed
+2025-10-03 01:27:05,819 - __main__ - INFO - Initialized LLM client: mock
+2025-10-03 01:27:05,822 - __main__ - INFO - Trading Simulation initialized
+2025-10-03 01:27:05,822 - __main__ - INFO - Setting up trading environment...
+2025-10-03 01:27:05,823 - __main__ - INFO - Created shared trading portfolio with $1,000,000 initial capital
+2025-10-03 01:27:05,823 - __main__ - INFO - Trading environment setup completed
+2025-10-03 01:27:05,824 - __main__ - INFO - Creating trading agents...
+2025-10-03 01:27:05,824 - __main__ - INFO - Created MarketMonitor_Alpha with portfolio main_trading_portfolio
+2025-10-03 01:27:05,825 - __main__ - INFO - Created ResearchAnalyst_Beta with portfolio main_trading_portfolio
+2025-10-03 01:27:05,826 - __main__ - INFO - Created RiskManager_Gamma with portfolio main_trading_portfolio
+2025-10-03 01:27:05,826 - __main__ - INFO - Created TraderAgent_Delta with portfolio main_trading_portfolio
+2025-10-03 01:27:05,826 - __main__ - INFO - Created 4 trading agents
+2025-10-03 01:27:05,827 - __main__ - INFO - Starting 1 trading rounds...
+2025-10-03 01:27:05,827 - __main__ - INFO - 
+=== TRADING ROUND 1 ===
+2025-10-03 01:27:06,912 - __main__ - INFO - Agent d3e8d1a1-921b-4aaf-b21f-7a1912a74818 received message: Market Data Update
+2025-10-03 01:27:16,921 - __main__ - INFO - Trading rounds completed
+2025-10-03 01:27:16,924 - __main__ - INFO - Simulation results exported to simulation_results_20251003_012716.json
+2025-10-03 01:27:16,924 - __main__ - ERROR - Error saving results: 'id'
+2025-10-03 01:27:16,924 - __main__ - INFO - Cleaning up simulation resources...
+2025-10-03 01:27:16,926 - __main__ - INFO - Cleanup completed
+2025-10-03 01:27:33,997 - __main__ - INFO - Initialized LLM client: mock
+2025-10-03 01:27:33,998 - __main__ - INFO - Trading Simulation initialized
+2025-10-03 01:27:33,998 - __main__ - INFO - Setting up trading environment...
+2025-10-03 01:27:33,999 - __main__ - INFO - Created shared trading portfolio with $1,000,000 initial capital
+2025-10-03 01:27:33,999 - __main__ - INFO - Trading environment setup completed
+2025-10-03 01:27:33,999 - __main__ - INFO - Creating trading agents...
+2025-10-03 01:27:33,999 - __main__ - INFO - Created MarketMonitor_Alpha with portfolio main_trading_portfolio
+2025-10-03 01:27:33,999 - __main__ - INFO - Created ResearchAnalyst_Beta with portfolio main_trading_portfolio
+2025-10-03 01:27:34,000 - __main__ - INFO - Created RiskManager_Gamma with portfolio main_trading_portfolio
+2025-10-03 01:27:34,000 - __main__ - INFO - Created TraderAgent_Delta with portfolio main_trading_portfolio
+2025-10-03 01:27:34,000 - __main__ - INFO - Created 4 trading agents
+2025-10-03 01:27:34,000 - __main__ - INFO - Starting 1 trading rounds...
+2025-10-03 01:27:34,000 - __main__ - INFO - 
+=== TRADING ROUND 1 ===
+2025-10-03 01:27:35,083 - __main__ - INFO - Agent 9725867a-5510-454b-b2fa-1641f2e2b3e6 received message: Market Data Update
+2025-10-03 01:27:45,090 - __main__ - INFO - Trading rounds completed
+2025-10-03 01:27:45,092 - __main__ - INFO - Simulation results exported to simulation_results_20251003_012745.json
+2025-10-03 01:27:45,092 - __main__ - ERROR - Error saving results: 'id'
+2025-10-03 01:27:45,092 - __main__ - INFO - Cleaning up simulation resources...
+2025-10-03 01:27:45,092 - __main__ - INFO - Cleanup completed
+2025-10-03 01:28:58,389 - __main__ - INFO - Initialized LLM client: openrouter
+2025-10-03 01:28:58,390 - __main__ - INFO - Trading Simulation initialized
+2025-10-03 01:28:58,390 - __main__ - INFO - Setting up trading environment...
+2025-10-03 01:28:58,390 - __main__ - INFO - Created shared trading portfolio with $1,000,000 initial capital
+2025-10-03 01:28:58,390 - __main__ - INFO - Trading environment setup completed
+2025-10-03 01:28:58,390 - __main__ - INFO - Creating trading agents...
+2025-10-03 01:28:58,391 - __main__ - INFO - Created MarketMonitor_Alpha with portfolio main_trading_portfolio
+2025-10-03 01:28:58,391 - __main__ - INFO - Created ResearchAnalyst_Beta with portfolio main_trading_portfolio
+2025-10-03 01:28:58,391 - __main__ - INFO - Created RiskManager_Gamma with portfolio main_trading_portfolio
+2025-10-03 01:28:58,391 - __main__ - INFO - Created TraderAgent_Delta with portfolio main_trading_portfolio
+2025-10-03 01:28:58,392 - __main__ - INFO - Created 4 trading agents
+2025-10-03 01:28:58,392 - __main__ - INFO - Starting 1 trading rounds...
+2025-10-03 01:28:58,392 - __main__ - INFO - 
+=== TRADING ROUND 1 ===
+2025-10-03 01:28:59,931 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:29:00,884 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:29:20,876 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:29:22,508 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:29:31,917 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:29:31,980 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:29:52,455 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:30:01,396 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:30:13,783 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:30:18,649 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:30:39,812 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:30:42,608 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:30:50,476 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:31:01,310 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:31:06,157 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:31:12,009 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:31:20,406 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:31:37,630 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:31:51,465 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:32:10,606 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:32:20,239 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:32:24,397 - __main__ - INFO - Agent fa1495af-84f8-4125-829b-47fc4668f353 received message: Market Data Update
+2025-10-03 01:32:34,415 - __main__ - INFO - Trading rounds completed
+2025-10-03 01:32:34,416 - __main__ - INFO - Simulation results exported to simulation_results_20251003_013234.json
+2025-10-03 01:32:34,417 - __main__ - ERROR - Error saving results: 'id'
+2025-10-03 01:32:34,417 - __main__ - INFO - Cleaning up simulation resources...
+2025-10-03 01:32:34,417 - __main__ - INFO - Cleanup completed
+2025-10-03 01:33:51,190 - __main__ - INFO - Initialized LLM client: openrouter
+2025-10-03 01:33:51,191 - __main__ - INFO - Trading Simulation initialized
+2025-10-03 01:33:51,191 - __main__ - INFO - Setting up trading environment...
+2025-10-03 01:33:51,192 - __main__ - INFO - Created shared trading portfolio with $1,000,000 initial capital
+2025-10-03 01:33:51,192 - __main__ - INFO - Trading environment setup completed
+2025-10-03 01:33:51,192 - __main__ - INFO - Creating trading agents...
+2025-10-03 01:33:51,193 - __main__ - INFO - Created MarketMonitor_Alpha with portfolio main_trading_portfolio
+2025-10-03 01:33:51,194 - __main__ - INFO - Created ResearchAnalyst_Beta with portfolio main_trading_portfolio
+2025-10-03 01:33:51,195 - __main__ - INFO - Created RiskManager_Gamma with portfolio main_trading_portfolio
+2025-10-03 01:33:51,195 - __main__ - INFO - Created TraderAgent_Delta with portfolio main_trading_portfolio
+2025-10-03 01:33:51,196 - __main__ - INFO - Created 4 trading agents
+2025-10-03 01:33:51,196 - __main__ - INFO - Starting 1 trading rounds...
+2025-10-03 01:33:51,196 - __main__ - INFO - 
+=== TRADING ROUND 1 ===
+2025-10-03 01:33:53,222 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:33:53,360 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:34:08,788 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:34:12,620 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:34:17,918 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:34:27,772 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:34:50,819 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:35:13,680 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:35:28,721 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:35:28,722 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:35:43,913 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:35:49,586 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:35:59,617 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:36:06,122 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:36:15,694 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:36:29,065 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:36:31,098 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:36:38,109 - __main__ - INFO - Agent 29617102-9d18-4c5b-8383-c56d9fea6d1e received message: Market Data Update
+2025-10-03 01:36:40,884 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:36:48,109 - __main__ - INFO - Trading rounds completed
+2025-10-03 01:36:48,113 - __main__ - INFO - Simulation results exported to simulation_results_20251003_013648.json
+2025-10-03 01:36:48,113 - __main__ - ERROR - Error saving results: 'id'
+2025-10-03 01:36:48,114 - __main__ - INFO - Cleaning up simulation resources...
+2025-10-03 01:36:48,115 - __main__ - INFO - Cleanup completed
+2025-10-03 01:42:41,881 - __main__ - INFO - Initialized LLM client: openrouter
+2025-10-03 01:42:41,882 - __main__ - INFO - Trading Simulation initialized
+2025-10-03 01:42:41,882 - __main__ - INFO - Setting up trading environment...
+2025-10-03 01:42:41,883 - __main__ - INFO - Created shared trading portfolio with $1,000,000 initial capital
+2025-10-03 01:42:41,883 - __main__ - INFO - Trading environment setup completed
+2025-10-03 01:42:41,883 - __main__ - INFO - Creating trading agents...
+2025-10-03 01:42:41,883 - __main__ - INFO - Created MarketMonitor_Alpha with portfolio main_trading_portfolio
+2025-10-03 01:42:41,883 - __main__ - INFO - Created ResearchAnalyst_Beta with portfolio main_trading_portfolio
+2025-10-03 01:42:41,884 - __main__ - INFO - Created RiskManager_Gamma with portfolio main_trading_portfolio
+2025-10-03 01:42:41,884 - __main__ - INFO - Created TraderAgent_Delta with portfolio main_trading_portfolio
+2025-10-03 01:42:41,884 - __main__ - INFO - Created 4 trading agents
+2025-10-03 01:42:41,885 - __main__ - INFO - Starting 3 trading rounds...
+2025-10-03 01:42:41,885 - __main__ - INFO - 
+=== TRADING ROUND 1 ===
+2025-10-03 01:42:43,623 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:42:43,626 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:42:53,409 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:42:57,979 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:43:01,328 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:43:17,849 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:43:17,997 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:43:42,249 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:44:07,607 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:44:25,048 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:44:33,983 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:44:46,558 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:44:47,032 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:44:57,684 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:45:00,739 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:45:07,778 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:45:17,529 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:45:18,010 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:45:37,630 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:45:40,647 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:45:58,466 - __main__ - INFO - Agent 718988ac-88fa-4339-be00-3e99832a4e8a received message: Market Data Update
+2025-10-03 01:46:08,470 - __main__ - INFO - 
+=== TRADING ROUND 2 ===
+2025-10-03 01:46:09,049 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:46:20,891 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:46:26,811 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:46:31,700 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:46:48,854 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:47:01,956 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:47:05,977 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:47:22,813 - httpx - INFO - HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2025-10-03 01:47:36,693 - __main__ - INFO - Cleaning up simulation resources...
+2025-10-03 01:47:36,693 - __main__ - INFO - Cleanup completed
+2025-10-03 01:49:07,543 - __main__ - INFO - Initialized LLM client: mock
+2025-10-03 01:49:07,545 - __main__ - INFO - Trading Simulation initialized
+2025-10-03 01:49:07,545 - __main__ - INFO - Setting up trading environment...
+2025-10-03 01:49:07,545 - __main__ - INFO - Created shared trading portfolio with $1,000,000 initial capital
+2025-10-03 01:49:07,546 - __main__ - INFO - Trading environment setup completed
+2025-10-03 01:49:07,546 - __main__ - INFO - Creating trading agents...
+2025-10-03 01:49:07,546 - __main__ - INFO - Created MarketMonitor_Alpha with portfolio main_trading_portfolio
+2025-10-03 01:49:07,546 - __main__ - INFO - Created ResearchAnalyst_Beta with portfolio main_trading_portfolio
+2025-10-03 01:49:07,546 - __main__ - INFO - Created RiskManager_Gamma with portfolio main_trading_portfolio
+2025-10-03 01:49:07,547 - __main__ - INFO - Created TraderAgent_Delta with portfolio main_trading_portfolio
+2025-10-03 01:49:07,547 - __main__ - INFO - Created 4 trading agents
+2025-10-03 01:49:07,547 - __main__ - INFO - Starting 3 trading rounds...
+2025-10-03 01:49:07,547 - __main__ - INFO - 
+=== TRADING ROUND 1 ===
+2025-10-03 01:49:08,641 - __main__ - INFO - Agent 69aa58a6-cdc3-4bf8-a676-7b1aac3f9e62 received message: Market Data Update
+2025-10-03 01:49:18,649 - __main__ - INFO - 
+=== TRADING ROUND 2 ===
+2025-10-03 01:49:19,738 - __main__ - INFO - Agent 69aa58a6-cdc3-4bf8-a676-7b1aac3f9e62 received message: Market Data Update
+2025-10-03 01:49:29,752 - __main__ - INFO - 
+=== TRADING ROUND 3 ===
+2025-10-03 01:49:30,843 - __main__ - INFO - Agent 69aa58a6-cdc3-4bf8-a676-7b1aac3f9e62 received message: Market Data Update
+2025-10-03 01:49:40,844 - __main__ - INFO - Trading rounds completed
+2025-10-03 01:49:40,846 - __main__ - INFO - Simulation results exported to simulation_results_20251003_014940.json
+2025-10-03 01:49:40,846 - __main__ - ERROR - Error saving results: 'id'
+2025-10-03 01:49:40,846 - __main__ - INFO - Cleaning up simulation resources...
+2025-10-03 01:49:40,846 - __main__ - INFO - Cleanup completed
+2025-10-03 01:51:11,112 - __main__ - INFO - Initialized LLM client: mock
+2025-10-03 01:51:11,113 - __main__ - INFO - Trading Simulation initialized
+2025-10-03 01:51:11,113 - __main__ - INFO - Setting up trading environment...
+2025-10-03 01:51:11,113 - __main__ - INFO - Created shared trading portfolio with $1,000,000 initial capital
+2025-10-03 01:51:11,114 - __main__ - INFO - Trading environment setup completed
+2025-10-03 01:51:11,114 - __main__ - INFO - Creating trading agents...
+2025-10-03 01:51:11,114 - __main__ - INFO - Created MarketMonitor_Alpha with portfolio main_trading_portfolio
+2025-10-03 01:51:11,115 - __main__ - INFO - Created ResearchAnalyst_Beta with portfolio main_trading_portfolio
+2025-10-03 01:51:11,115 - __main__ - INFO - Created RiskManager_Gamma with portfolio main_trading_portfolio
+2025-10-03 01:51:11,115 - __main__ - INFO - Created TraderAgent_Delta with portfolio main_trading_portfolio
+2025-10-03 01:51:11,115 - __main__ - INFO - Created 4 trading agents
+2025-10-03 01:51:11,115 - __main__ - INFO - Starting 3 trading rounds...
+2025-10-03 01:51:11,116 - __main__ - INFO - 
+=== TRADING ROUND 1 ===
+2025-10-03 01:51:12,194 - __main__ - INFO - Agent 8205b6c6-27fa-402c-b0f9-21b77d422771 received message: Market Data Update
+2025-10-03 01:51:22,201 - __main__ - INFO - 
+=== TRADING ROUND 2 ===
+2025-10-03 01:51:23,294 - __main__ - INFO - Agent 8205b6c6-27fa-402c-b0f9-21b77d422771 received message: Market Data Update
+2025-10-03 01:51:33,298 - __main__ - INFO - 
+=== TRADING ROUND 3 ===
+2025-10-03 01:51:34,384 - __main__ - INFO - Agent 8205b6c6-27fa-402c-b0f9-21b77d422771 received message: Market Data Update
+2025-10-03 01:51:44,392 - __main__ - INFO - Trading rounds completed
+2025-10-03 01:51:44,393 - __main__ - INFO - Simulation results exported to simulation_results_20251003_015144.json
+2025-10-03 01:51:44,393 - __main__ - ERROR - Error saving results: 'id'
+2025-10-03 01:51:44,393 - __main__ - INFO - Cleaning up simulation resources...
+2025-10-03 01:51:44,394 - __main__ - INFO - Cleanup completed
+2025-10-03 01:52:17,885 - __main__ - INFO - Initialized LLM client: mock
+2025-10-03 01:52:17,886 - __main__ - INFO - Trading Simulation initialized
+2025-10-03 01:52:17,886 - __main__ - INFO - Setting up trading environment...
+2025-10-03 01:52:17,888 - __main__ - INFO - Created shared trading portfolio with $1,000,000 initial capital
+2025-10-03 01:52:17,888 - __main__ - INFO - Trading environment setup completed
+2025-10-03 01:52:17,888 - __main__ - INFO - Creating trading agents...
+2025-10-03 01:52:17,889 - __main__ - INFO - Created MarketMonitor_Alpha with portfolio main_trading_portfolio
+2025-10-03 01:52:17,889 - __main__ - INFO - Created ResearchAnalyst_Beta with portfolio main_trading_portfolio
+2025-10-03 01:52:17,890 - __main__ - INFO - Created RiskManager_Gamma with portfolio main_trading_portfolio
+2025-10-03 01:52:17,892 - __main__ - INFO - Created TraderAgent_Delta with portfolio main_trading_portfolio
+2025-10-03 01:52:17,892 - __main__ - INFO - Created 4 trading agents
+2025-10-03 01:52:17,892 - __main__ - INFO - Starting 3 trading rounds...
+2025-10-03 01:52:17,892 - __main__ - INFO - 
+=== TRADING ROUND 1 ===
+2025-10-03 01:52:18,980 - __main__ - INFO - Agent 78dd5af5-9b48-4c39-a96e-e19d041da981 received message: Market Data Update
+2025-10-03 01:52:28,990 - __main__ - INFO - 
+=== TRADING ROUND 2 ===
+2025-10-03 01:52:30,075 - __main__ - INFO - Agent 78dd5af5-9b48-4c39-a96e-e19d041da981 received message: Market Data Update
+2025-10-03 01:52:40,080 - __main__ - INFO - 
+=== TRADING ROUND 3 ===
+2025-10-03 01:52:41,169 - __main__ - INFO - Agent 78dd5af5-9b48-4c39-a96e-e19d041da981 received message: Market Data Update
+2025-10-03 01:52:51,170 - __main__ - INFO - Trading rounds completed
+2025-10-03 01:52:51,174 - __main__ - INFO - Simulation results exported to simulation_results_20251003_015251.json
+2025-10-03 01:52:51,174 - __main__ - ERROR - Error saving results: 'id'
+2025-10-03 01:52:51,174 - __main__ - INFO - Cleaning up simulation resources...
+2025-10-03 01:52:51,175 - __main__ - INFO - Cleanup completed
+2025-10-03 01:55:31,102 - __main__ - INFO - Initialized LLM client: mock
+2025-10-03 01:55:31,103 - __main__ - INFO - Trading Simulation initialized
+2025-10-03 01:55:31,103 - __main__ - INFO - Setting up trading environment...
+2025-10-03 01:55:31,104 - __main__ - INFO - Created shared trading portfolio with $1,000,000 initial capital
+2025-10-03 01:55:31,104 - __main__ - INFO - Trading environment setup completed
+2025-10-03 01:55:31,104 - __main__ - INFO - Creating trading agents...
+2025-10-03 01:55:31,104 - __main__ - INFO - Created MarketMonitor_Alpha with portfolio main_trading_portfolio
+2025-10-03 01:55:31,105 - __main__ - INFO - Created ResearchAnalyst_Beta with portfolio main_trading_portfolio
+2025-10-03 01:55:31,105 - __main__ - INFO - Created RiskManager_Gamma with portfolio main_trading_portfolio
+2025-10-03 01:55:31,105 - __main__ - INFO - Created TraderAgent_Delta with portfolio main_trading_portfolio
+2025-10-03 01:55:31,105 - __main__ - INFO - Created 4 trading agents
+2025-10-03 01:55:31,105 - __main__ - INFO - Starting 3 trading rounds...
+2025-10-03 01:55:31,106 - __main__ - INFO - 
+=== TRADING ROUND 1 ===
+2025-10-03 01:55:32,174 - __main__ - INFO - Agent 15698227-f5f1-46a0-9b6f-2f639501fd7f received message: Market Data Update
+2025-10-03 01:55:42,182 - __main__ - INFO - 
+=== TRADING ROUND 2 ===
+2025-10-03 01:55:43,268 - __main__ - INFO - Agent 15698227-f5f1-46a0-9b6f-2f639501fd7f received message: Market Data Update
+2025-10-03 01:55:53,269 - __main__ - INFO - 
+=== TRADING ROUND 3 ===
+2025-10-03 01:55:54,352 - __main__ - INFO - Agent 15698227-f5f1-46a0-9b6f-2f639501fd7f received message: Market Data Update
+2025-10-03 01:56:04,358 - __main__ - INFO - Trading rounds completed
+2025-10-03 01:56:04,358 - __main__ - INFO - Simulation results exported to simulation_results_20251003_015604.json
+2025-10-03 01:56:04,358 - __main__ - ERROR - Error saving results: 'id'
+2025-10-03 01:56:04,358 - __main__ - INFO - Cleaning up simulation resources...
+2025-10-03 01:56:04,360 - __main__ - INFO - Cleanup completed
