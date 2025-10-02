@@ -295,8 +295,17 @@ class OpenRouterClient(LLMClient):
                 **kwargs
             }
             
-            response = await self.client.post("/chat/completions", json=payload)
-            response.raise_for_status()
+            response = await self.client.post(
+                "/chat/completions", 
+                json=payload,
+                timeout=30.0  # Add explicit timeout
+            )
+            
+            # Check for errors
+            if response.status_code != 200:
+                error_text = response.text
+                logger.error(f"Open Router API error {response.status_code}: {error_text}")
+                raise Exception(f"API returned {response.status_code}: {error_text}")
             
             data = response.json()
             return data["choices"][0]["message"]["content"]
