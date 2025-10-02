@@ -14,6 +14,7 @@ from datetime import datetime
 from pathlib import Path
 import sys
 import json
+import argparse
 from typing import Any
 
 # Custom JSON encoder for datetime
@@ -506,5 +507,20 @@ async def main():
 
 
 if __name__ == "__main__":
+    # Parse command line arguments
+    parser = argparse.ArgumentParser(description='LLM Trading Agents Simulation')
+    parser.add_argument('--quiet', '-q', action='store_true',
+                       help='Quiet mode - only show tables and results, hide logs')
+    args = parser.parse_args()
+    
+    # Configure logging based on quiet mode
+    if args.quiet:
+        # In quiet mode, suppress all loguru and logging output except CRITICAL
+        import logging
+        logging.getLogger().setLevel(logging.CRITICAL)
+        # Suppress loguru logs
+        from loguru import logger as loguru_logger
+        loguru_logger.remove()
+    
     # Run the simulation
     asyncio.run(main())
