@@ -34,7 +34,7 @@ try:
     from data_services import DataServices
     from portfolio_manager import PortfolioManager
     from communication_hub import CommunicationHub, MessageHandler, MessageType, MessagePriority
-    from config import AppConfig
+    from config import AppConfig, get_config
     from llm_client import create_llm_client
     from terminal_display import TerminalDisplay
 except ImportError as e:
@@ -44,7 +44,7 @@ except ImportError as e:
     from src.data_services import DataServices
     from src.portfolio_manager import PortfolioManager
     from src.communication_hub import CommunicationHub, MessageHandler, MessageType, MessagePriority
-    from src.config import AppConfig
+    from src.config import AppConfig, get_config
     from src.llm_client import create_llm_client
     from src.terminal_display import TerminalDisplay
 
@@ -85,15 +85,27 @@ class TradingSimulation:
     
     def __init__(self):
         """Initialize the trading simulation."""
-        # Load configuration
-        self.config = AppConfig()
+        # Load configuration (env + TOML)
+        self.config = get_config()
         
         # Initialize terminal display
         self.display = TerminalDisplay()
         
-        # Initialize LLM client for agents
-        self.llm_client = create_llm_client(self.config.llm)
-        logger.info(f"Initialized LLM client: {self.config.llm.provider}")
+        # Initialize LLM client for agents (use AppConfig to supply non-secret + .env secret)
+        provider = self.config.llm.provider
+        api_key = None
+        if provider == "openrouter":
+            api_key = getattr(self.config, "LLM__OPENROUTER_API_KEY", None)
+        elif provider == "openai":
+            api_key = getattr(self.config, "LLM__OPENAI_API_KEY", None)
+        elif provider == "anthropic":
+            api_key = getattr(self.config, "LLM__ANTHROPIC_API_KEY", None)
+        try:
+            self.llm_client = create_llm_client(self.config, api_key=api_key)
+            logger.info(f"Initialized LLM client: {self.config.llm.provider}")
+        except Exception as e:
+            logger.warning(f"Failed to initialize LLM client ({e}); falling back to mock.")
+            self.llm_client = create_llm_client("mock")
         
         # Initialize core components
         self.agent_manager = AgentManager()
@@ -101,11 +113,11 @@ class TradingSimulation:
         self.data_services = DataServices()
         self.portfolio_manager = PortfolioManager()
         self.communication_hub = CommunicationHub()
-        
+
         # Simulation parameters
-        self.simulation_duration = 300  # 5 minutes
-        self.trading_symbols = ["AAPL", "GOOGL", "MSFT", "TSLA", "AMZN"]
-        
+        self.simulation_duration = self.config.simulation.simulation_duration
+        self.trading_symbols = self.config.simulation.trading_symbols
+
         logger.info("Trading Simulation initialized")
     
     async def setup_environment(self):
@@ -341,7 +353,7 @@ class TradingSimulation:
     def _display_round_results(self, round_num: int, results: dict, market_data: dict):
         """Display results from a trading round using Rich formatting."""
         # Show round header
-        self.display.show_round_header(round_num, 3)  # Assuming 3 total rounds
+        self.display.show_round_header(round_num, self.config.simulation.rounds)
         
         # Show current market prices
         self.display.show_market_prices(market_data["prices"], market_data["price_changes"])
@@ -499,8 +511,8 @@ async def main():
         simulation.display.show_success(f"Environment ready with {len(agent_ids)} agents")
         simulation.display.show_info("Starting trading simulation...")
         
-        # Run trading simulation (5 rounds to see price movements and P&L)
-        await simulation.run_trading_rounds(rounds=5)
+        # Run trading simulation (configurable rounds)
+        await simulation.run_trading_rounds(rounds=simulation.config.simulation.rounds)
         
         # Display final results
         await simulation.display_final_results()

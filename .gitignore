@@ -205,3 +205,6 @@ __marimo__/
 # Simulation Logs
 simulation_results*.json
 trading_simulation.log
+
+# Local configuration overrides
+config/settings.local.toml

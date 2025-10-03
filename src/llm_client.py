@@ -242,9 +242,9 @@ class OpenRouterClient(LLMClient):
     def __init__(
         self,
         api_key: str,
-        model: str = "anthropic/claude-3.5-sonnet",
+        model: str = "google/gemini-2.5-flash-lite-preview-09-2025",
         temperature: float = 0.7,
-        max_tokens: int = 2000,
+        max_tokens: int = 1000,
         timeout: int = 30,
         site_url: Optional[str] = None,
         app_name: Optional[str] = None,
@@ -264,8 +264,8 @@ class OpenRouterClient(LLMClient):
             base_url=self.base_url,
             headers={
                 "Authorization": f"Bearer {api_key}",
-                "HTTP-Referer": self.site_url,
-                "X-Title": self.app_name,
+                **({"HTTP-Referer": self.site_url} if self.site_url else {}),
+                **({"X-Title": self.app_name} if self.app_name else {}),
             },
             timeout=timeout,
         )
@@ -410,33 +410,60 @@ def create_llm_client(
     Returns:
         Configured LLM client instance
     """
-    # Check if first argument is a config object
-    if hasattr(config_or_provider, 'provider'):
-        # It's a config object
-        config = config_or_provider
-        provider = config.provider
-        
-        # Extract provider-specific settings
+    # Accept AppConfig (has .llm) or plain LLM config (has .provider), else provider string
+    if hasattr(config_or_provider, "llm"):
+        app_cfg = config_or_provider
+        cfg = app_cfg.llm
+        provider = cfg.provider
         if provider == "openai":
-            api_key = config.openai_api_key
-            model = config.openai_model
+            api_key = getattr(app_cfg, "LLM__OPENAI_API_KEY", api_key)
+            model = cfg.openai_model
             kwargs.update({
-                "temperature": config.openai_temperature,
-                "max_tokens": config.openai_max_tokens,
+                "temperature": cfg.openai_temperature,
+                "max_tokens": cfg.openai_max_tokens,
             })
         elif provider == "anthropic":
-            api_key = config.anthropic_api_key
-            model = config.anthropic_model
+            api_key = getattr(app_cfg, "LLM__ANTHROPIC_API_KEY", api_key)
+            model = cfg.anthropic_model
             kwargs.update({
-                "temperature": config.anthropic_temperature,
-                "max_tokens": config.anthropic_max_tokens,
+                "temperature": cfg.anthropic_temperature,
+                "max_tokens": cfg.anthropic_max_tokens,
             })
         elif provider == "openrouter":
-            api_key = config.openrouter_api_key
-            model = config.openrouter_model
+            api_key = getattr(app_cfg, "LLM__OPENROUTER_API_KEY", api_key)
+            model = cfg.openrouter_model
             kwargs.update({
-                "temperature": config.openrouter_temperature,
-                "max_tokens": config.openrouter_max_tokens,
+                "temperature": cfg.openrouter_temperature,
+                "max_tokens": cfg.openrouter_max_tokens,
+                "site_url": getattr(cfg, "site_url", None),
+                "app_name": getattr(cfg, "app_name", None),
+            })
+    elif hasattr(config_or_provider, 'provider'):
+        # Plain LLMConfig (legacy) with potential embedded api keys
+        config = config_or_provider
+        provider = config.provider
+        if provider == "openai":
+            api_key = getattr(config, "openai_api_key", api_key)
+            model = getattr(config, "openai_model", model)
+            kwargs.update({
+                "temperature": getattr(config, "openai_temperature", kwargs.get("temperature", 0.7)),
+                "max_tokens": getattr(config, "openai_max_tokens", kwargs.get("max_tokens", 2000)),
+            })
+        elif provider == "anthropic":
+            api_key = getattr(config, "anthropic_api_key", api_key)
+            model = getattr(config, "anthropic_model", model)
+            kwargs.update({
+                "temperature": getattr(config, "anthropic_temperature", kwargs.get("temperature", 0.7)),
+                "max_tokens": getattr(config, "anthropic_max_tokens", kwargs.get("max_tokens", 2000)),
+            })
+        elif provider == "openrouter":
+            api_key = getattr(config, "openrouter_api_key", api_key)
+            model = getattr(config, "openrouter_model", model)
+            kwargs.update({
+                "temperature": getattr(config, "openrouter_temperature", kwargs.get("temperature", 0.7)),
+                "max_tokens": getattr(config, "openrouter_max_tokens", kwargs.get("max_tokens", 1000)),
+                "site_url": getattr(config, "site_url", None),
+                "app_name": getattr(config, "app_name", None),
             })
     else:
         # It's a plain provider string
@@ -462,10 +489,11 @@ def create_llm_client(
     
     elif provider == "openrouter":
         if not api_key:
-            raise ValueError("Open Router API key required")
+            logger.warning("OpenRouter provider selected but no API key found. Falling back to MockLLMClient.")
+            return MockLLMClient()
         return OpenRouterClient(
             api_key=api_key,
-            model=model or "anthropic/claude-3.5-sonnet",
+            model=model or "google/gemini-2.5-flash-lite-preview-09-2025",
             **kwargs
         )
     

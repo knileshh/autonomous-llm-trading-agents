@@ -37,23 +37,18 @@ That's it! The system works with a mock LLM by default.
 
 ```bash
 # Copy environment template
+# Windows PowerShell
+Copy-Item .env.example .env
+# macOS/Linux
 cp .env.example .env
 
-# Edit .env and add your API key
+# Edit .env and add your API key(s) (secrets only)
 ```
-
-**For OpenAI:**
-```bash
-LLM_PROVIDER=openai
-LLM_OPENAI_API_KEY=sk-your-key-here
-LLM_OPENAI_MODEL=gpt-4o-mini
 ```
-
-**For Anthropic:**
-```bash
-LLM_PROVIDER=anthropic
-LLM_ANTHROPIC_API_KEY=sk-ant-your-key-here
-LLM_ANTHROPIC_MODEL=claude-3-5-sonnet-20241022
+LLM__OPENROUTER_API_KEY=sk-or-v1-...
+# Or
+# LLM__OPENAI_API_KEY=sk-...
+# LLM__ANTHROPIC_API_KEY=sk-ant-...
 ```
 
 ### Step 4: Install LLM Dependencies
@@ -62,13 +57,21 @@ LLM_ANTHROPIC_MODEL=claude-3-5-sonnet-20241022
 uv sync --extra llm
 ```
 
-### Step 5: Run with Real LLM
+### Step 5: Choose Provider and Run
 
 ```bash
+# Set provider and model in config/settings.toml (not in .env):
+
+```
+[llm]
+provider = "openrouter"  # or openai | anthropic | mock
+openrouter_model = "google/gemini-2.5-flash-lite-preview-09-2025"
+```
+
 # Run simulation
 uv run python main.py
 
-# Or try the LLM example
+# Optional: try the LLM example
 uv run python examples/llm_example.py
 ```
 
@@ -183,30 +186,25 @@ llm_trading_agents/
 
 ## 📝 Configuration Options
 
-### Environment Variables
+We split configuration this way:
 
-All settings can be configured via `.env` file:
+- `.env` (secrets only): LLM__OPENROUTER_API_KEY, LLM__OPENAI_API_KEY, LLM__ANTHROPIC_API_KEY
+- `config/settings.toml` (non-secrets): provider, models, symbols, rounds, etc.
+- `config/settings.local.toml` (gitignored): local overrides
 
-```bash
-# LLM Settings
-LLM_PROVIDER=openai|anthropic|mock
-LLM_OPENAI_API_KEY=...
-LLM_ANTHROPIC_API_KEY=...
+Example `config/settings.toml` snippet:
 
-# Portfolio Settings
-PORTFOLIO_INITIAL_CASH=1000000.0
-PORTFOLIO_MAX_POSITION_SIZE_PCT=0.2
-
-# Agent Settings
-AGENT_COORDINATION_INTERVAL=30
-AGENT_TRADER_RISK_TOLERANCE=0.5
-
-# Simulation Settings
-SIMULATION_DURATION=3600
-SIMULATION_NUM_STEPS=100
 ```
+[llm]
+provider = "openrouter"
+openrouter_model = "google/gemini-2.5-flash-lite-preview-09-2025"
+openrouter_site_url = "https://example.com"
+openrouter_app_name = "LLM Trading Agents"
 
-See `.env.example` for all options.
+[simulation]
+rounds = 5
+trading_symbols = ["AAPL", "GOOGL", "MSFT", "TSLA", "AMZN"]
+```
 
 ---
 
@@ -258,14 +256,14 @@ uv sync --reinstall
 
 **LLM not working?**
 ```bash
-# Check API key
-echo $LLM_OPENAI_API_KEY
+# Check API key (PowerShell)
+$env:LLM__OPENROUTER_API_KEY
 
 # Install LLM dependencies
 uv sync --extra llm
 
 # Test with mock first
-LLM_PROVIDER=mock uv run python main.py
+uv run python main.py --quiet
 ```
 
 **Still stuck?**
