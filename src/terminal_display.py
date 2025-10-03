@@ -3,7 +3,8 @@ Beautiful terminal display for trading simulation results.
 Uses Rich library for tables, colors, and formatting.
 """
 
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
+from contextlib import contextmanager
 from rich.console import Console
 from rich.table import Table
 from rich.panel import Panel
@@ -11,6 +12,7 @@ from rich.layout import Layout
 from rich.text import Text
 from rich.live import Live
 from rich.progress import Progress, SpinnerColumn, TextColumn, BarColumn
+from rich.status import Status
 from rich import box
 from datetime import datetime
 
@@ -20,6 +22,7 @@ class TerminalDisplay:
     
     def __init__(self):
         self.console = Console()
+        self._active_status: Optional[Status] = None
     
     def show_banner(self):
         """Display welcome banner."""
@@ -39,6 +42,25 @@ class TerminalDisplay:
         ) as progress:
             task = progress.add_task("[cyan]Initializing trading environment...", total=None)
             return progress, task
+
+    @contextmanager
+    def status_spinner(self, message: str, spinner: str = "dots"):
+        """Display a persistent status spinner while work is in progress."""
+        styled_message = f"[bold cyan]{message}[/bold cyan]"
+        with self.console.status(styled_message, spinner=spinner) as status:
+            self._active_status = status
+            try:
+                yield status
+            finally:
+                self._active_status = None
+
+    def update_status(self, message: str):
+        """Update the current status spinner message."""
+        styled_message = f"[bold cyan]{message}[/bold cyan]"
+        if self._active_status:
+            self._active_status.update(styled_message)
+        else:
+            self.show_info(message)
     
     def show_market_prices(self, prices: Dict[str, float], price_changes: Dict[str, float]):
         """Display market prices in a beautiful table."""

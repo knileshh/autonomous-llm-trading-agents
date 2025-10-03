@@ -215,40 +215,52 @@ class TradingSimulation:
         for round_num in range(1, rounds + 1):
             logger.info(f"\n=== TRADING ROUND {round_num} ===")
             
-            # Advance market simulation time between rounds to create price movements
-            if round_num > 1:
-                await self.market_simulator.advance_time(minutes=120)  # Advance 2 hours between rounds for more volatility
-            
-            # Get current market data
-            market_data = self.market_simulator.get_market_data()
-            comprehensive_data = await self.data_services.get_comprehensive_data(self.trading_symbols)
-            
-            # Update portfolios with current prices
-            await self.portfolio_manager.update_all_portfolios(market_data["prices"])
-            
-            # Prepare context for agents
-            context = {
-                "round": round_num,
-                "market_data": market_data,
-                "comprehensive_data": comprehensive_data,
-                "portfolio_data": self.portfolio_manager.get_all_portfolios_summary(market_data["prices"]),
-                "timestamp": datetime.now(),
-            }
-            
-            # Run coordinated agent decision cycle
-            results = await self.agent_manager.coordinate_agents(context)
-            
-            # Process trading decisions
+            with self.display.status_spinner(
+                f"Round {round_num}/{rounds}: preparing market data...",
+                spinner="line"
+            ):
+                # Advance market simulation time between rounds to create price movements
+                if round_num > 1:
+                    self.display.update_status("Advancing simulated clock for new volatility...")
+                    await self.market_simulator.advance_time(minutes=120)  # Advance 2 hours between rounds for more volatility
+
+                self.display.update_status("Collecting latest market data...")
+                market_data = self.market_simulator.get_market_data()
+
+                self.display.update_status("Gathering research feeds...")
+                comprehensive_data = await self.data_services.get_comprehensive_data(self.trading_symbols)
+
+                self.display.update_status("Refreshing portfolio valuations...")
+                await self.portfolio_manager.update_all_portfolios(market_data["prices"])
+
+                portfolio_summary = self.portfolio_manager.get_all_portfolios_summary(market_data["prices"])
+
+                # Prepare context for agents
+                context = {
+                    "round": round_num,
+                    "market_data": market_data,
+                    "comprehensive_data": comprehensive_data,
+                    "portfolio_data": portfolio_summary,
+                    "timestamp": datetime.now(),
+                }
+
+                # Run coordinated agent decision cycle
+                self.display.update_status("Coordinating agents and waiting for LLM responses...")
+                results = await self.agent_manager.coordinate_agents(context)
+
+            # Process trading decisions outside of the spinner to avoid conflicting output
             await self._process_trading_decisions(results, market_data["prices"])
-            
+
             # Send market updates via communication hub
             await self._broadcast_market_updates(market_data)
-            
+
             # Display round results
             self._display_round_results(round_num, results, market_data)
-            
-            # Wait before next round
-            await asyncio.sleep(10)
+
+            # Wait before next round with a visual indicator
+            if round_num < rounds:
+                with self.display.status_spinner("Waiting for market to settle before next round...", spinner="dots"):
+                    await asyncio.sleep(10)
         
         logger.info("Trading rounds completed")
     
@@ -423,12 +435,15 @@ class TradingSimulation:
                     "active_events": sim_status["active_events"]
                 },
                 "portfolio_performance": portfolio_summary,
-                "agent_statistics": {agent["id"]: {
-                    "name": agent["name"],
-                    "type": agent["type"],
-                    "decisions_made": agent["decisions_made"],
-                    "state": agent["state"]
-                } for agent in agent_list},
+                "agent_statistics": {
+                    (agent.get("agent_id") or agent.get("id") or agent["name"]): {
+                        "name": agent["name"],
+                        "type": agent["type"],
+                        "decisions_made": agent["decisions_made"],
+                        "state": agent["state"]
+                    }
+                    for agent in agent_list
+                },
                 "communication_statistics": hub_status,
                 "summary": {
                     "total_portfolio_value": sum(p["performance"]["current_value"] 
@@ -479,22 +494,25 @@ async def main():
     
     try:
         # Setup environment
-        await simulation.setup_environment()
+        with simulation.display.status_spinner("Setting up trading environment...", spinner="dots"):
+            await simulation.setup_environment()
         
         # Create agents
-        agent_ids = await simulation.create_agents()
+        with simulation.display.status_spinner("Creating LLM-powered agents...", spinner="dots"):
+            agent_ids = await simulation.create_agents()
         
         simulation.display.show_success(f"Environment ready with {len(agent_ids)} agents")
         simulation.display.show_info("Starting trading simulation...")
         
-        # Run trading simulation (3 rounds to see price movements and P&L)
-        await simulation.run_trading_rounds(rounds=3)
+        # Run trading simulation (5 rounds to see price movements and P&L)
+        await simulation.run_trading_rounds(rounds=5)
         
         # Display final results
         await simulation.display_final_results()
         
         # Save detailed results to file
-        await simulation.save_results_to_file()
+        with simulation.display.status_spinner("Persisting simulation results to disk...", spinner="dots"):
+            await simulation.save_results_to_file()
         
     except KeyboardInterrupt:
         simulation.display.show_error("Simulation interrupted by user")
