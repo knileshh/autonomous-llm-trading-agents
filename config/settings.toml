@@ -37,12 +37,13 @@ market_monitor_interval = 10
 
 [simulation]
 simulation_duration = 1800
-rounds = 5
+rounds = 20
 trading_symbols = ["AAPL", "GOOGL", "MSFT", "TSLA", "AMZN"]
 log_level = "INFO"
 log_file = "trading_simulation.log"
 save_results = true
 results_dir = "simulation_results"
+cooldown_seconds = 2
 
 # App level
 app_name = "LLM Trading Agents"

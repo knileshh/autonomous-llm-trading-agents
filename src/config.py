@@ -111,6 +111,7 @@ class SimulationConfig(BaseModel):
     rounds: int = 5
     trading_symbols: List[str] = ["AAPL", "GOOGL", "MSFT", "TSLA", "AMZN"]
     random_seed: Optional[int] = None
+    cooldown_seconds: int = 10  # delay between rounds
 
     # Logging
     log_level: str = "INFO"

@@ -284,9 +284,10 @@ class TradingSimulation:
 
             # Wait before next round with a visual indicator
             if round_num < rounds:
+                cooldown = getattr(self.config.simulation, "cooldown_seconds", 10)
                 cooldown_start = time.perf_counter()
                 with self.display.status_spinner("Waiting for market to settle before next round...", spinner="dots"):
-                    await asyncio.sleep(10)
+                    await asyncio.sleep(cooldown)
                 metrics["cooldown_s"] = time.perf_counter() - cooldown_start
 
             self.display.show_round_timings(round_num, metrics)
