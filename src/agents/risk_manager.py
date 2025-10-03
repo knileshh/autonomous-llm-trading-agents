@@ -1,21 +1,8 @@
 """
-Risk Manager Agent fo    def __init__(self, agent_id: Optional[str] = None, name: Optional[str] = None, **kwargs):
-        \"\"\"Initialize the risk manager agent.\"\"\"
-        super().__init__(agent_id, name or \"RiskManager\", **kwargs)
-        
-        # Risk management parameters
-        self.max_portfolio_risk = 0.20  # 20% max portfolio volatility
-        self.max_position_weight = 0.10  # 10% max single position
-        self.max_sector_weight = 0.30   # 30% max sector concentration
-        self.var_confidence = 0.95      # 95% VaR confidence level
-        
-        # Risk monitoring data
-        self.risk_alerts: List[Dict[str, Any]] = []
-        self.risk_reports: List[Dict[str, Any]] = []
-        self.position_limits: Dict[str, float] = {}sk assessment and management.
+Risk Manager agent for portfolio risk assessment and management.
 
-This agent specializes in monitoring and managing various types of investment risks
-including market risk, credit risk, liquidity risk, and operational risk.
+This agent specializes in monitoring and managing investment risks including
+market risk, liquidity risk, correlation risk, and concentration risk.
 """
 
 import asyncio

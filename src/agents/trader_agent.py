@@ -66,10 +66,20 @@ class TraderAgent(BaseAgent):
         market_data = context.get("market_data", {})
         prices = market_data.get("prices", {})
         
-        # Determine trend with bias towards bullish for more activity
-        trend_indicator = random.choice(["bullish", "neutral", "bearish"])
-        if random.random() < 0.5:  # 50% chance to be bullish
+        # Determine trend from observed price changes with a slight positive bias
+        changes = market_data.get("price_changes", {})
+        avg_change = 0.0
+        if changes:
+            try:
+                avg_change = sum(changes.values()) / max(len(changes), 1)
+            except Exception:
+                avg_change = 0.0
+        if avg_change > 0.001:
             trend_indicator = "bullish"
+        elif avg_change < -0.001:
+            trend_indicator = "bearish"
+        else:
+            trend_indicator = "neutral"
         
         analysis = {
             "market_trend": trend_indicator,  # Dynamic trend for active trading
@@ -114,49 +124,79 @@ class TraderAgent(BaseAgent):
             "llm_strategy": llm_strategy,
         }
         
-        # Enhanced strategy logic - trade based on market conditions
+        # Coordinated strategy logic — incorporate Research and Risk inputs
         market_trend = analysis_data.get("market_trend", "neutral")
         market_data = context.get("market_data", {})
         prices = market_data.get("prices", {})
-        
-        # Look for trading opportunities
-        if prices and len(prices) > 0:
-            # Pick asset with highest volume or first available
+        price_changes = market_data.get("price_changes", {})
+
+        research = context.get("research_recommendations", {})
+        risk = context.get("risk_assessments", {})
+
+        # Extract buy list from research if available
+        buy_list: List[str] = []
+        try:
+            buy_list = list(research.get("recommendations", {}).get("buy", []))
+        except Exception:
+            buy_list = []
+
+        # Filter research picks to tradable symbols with prices
+        research_candidates = [s for s in buy_list if s in prices]
+
+        # Avoid symbols risk manager suggests reducing
+        try:
+            adjustments = risk.get("position_adjustments", {}) or {}
+            research_candidates = [s for s in research_candidates if not (
+                isinstance(adjustments.get(s), dict) and adjustments.get(s, {}).get("action") == "reduce"
+            )]
+        except Exception:
+            pass
+
+        # Rank candidates by positive momentum (price change), fallback to volume/first
+        def rank_symbol(symbol: str) -> float:
+            return price_changes.get(symbol, 0.0)
+
+        chosen_asset: Optional[str] = None
+        if research_candidates:
+            chosen_asset = max(research_candidates, key=rank_symbol)
+        elif prices:
             volumes = market_data.get("volumes", {})
             if volumes:
-                top_asset = max(volumes.items(), key=lambda x: x[1])[0]
+                chosen_asset = max(volumes.items(), key=lambda x: x[1])[0]
             else:
-                top_asset = list(prices.keys())[0]
-            
-            current_price = prices.get(top_asset, 100)
-            
-            # Decide action based on market trend
-            if market_trend in ["bullish", "neutral"]:
-                # Calculate position size as 5% of portfolio
-                portfolio_value = context.get("portfolio", {}).get("total_value", 1000000)
-                target_position_value = portfolio_value * 0.05  # 5% position
-                target_quantity = max(1, int(target_position_value / current_price))
-                
+                chosen_asset = list(prices.keys())[0]
+
+        # Decide action based on market trend and selected asset
+        if chosen_asset:
+            current_price = prices.get(chosen_asset, 100)
+            portfolio_value = context.get("portfolio", {}).get("total_value", 1000000)
+            cash = context.get("portfolio", {}).get("cash", portfolio_value)
+            # Target a smaller per-trade allocation (e.g., 3%) to limit drawdowns
+            target_position_value = min(cash * 0.25, portfolio_value * 0.03)
+            target_quantity = max(1, int(target_position_value / max(current_price, 0.01)))
+
+            if market_trend in ["bullish", "neutral"] and target_quantity > 0:
                 strategy.update({
                     "action": "buy",
-                    "target_asset": top_asset,
+                    "target_asset": chosen_asset,
                     "target_quantity": target_quantity,
                     "target_price": current_price,
-                    "confidence": 0.75 if market_trend == "bullish" else 0.6
+                    "confidence": 0.7 if market_trend == "bullish" else 0.6
                 })
             elif market_trend == "bearish" and len(context.get("portfolio", {}).get("positions", {})) > 0:
-                # Sell if we have positions and market is bearish
+                # Sell the weakest position by recent momentum
                 portfolio_positions = context.get("portfolio", {}).get("positions", {})
                 if portfolio_positions:
-                    sell_asset = list(portfolio_positions.keys())[0]
-                    sell_quantity = portfolio_positions[sell_asset].get("quantity", 0)
-                    strategy.update({
-                        "action": "sell",
-                        "target_asset": sell_asset,
-                        "target_quantity": sell_quantity,
-                        "target_price": prices.get(sell_asset, 100),
-                        "confidence": 0.65
-                    })
+                    weakest = min(portfolio_positions.keys(), key=lambda s: price_changes.get(s, 0.0))
+                    sell_quantity = portfolio_positions[weakest].get("quantity", 0)
+                    if sell_quantity > 0:
+                        strategy.update({
+                            "action": "sell",
+                            "target_asset": weakest,
+                            "target_quantity": sell_quantity,
+                            "target_price": prices.get(weakest, current_price),
+                            "confidence": 0.65
+                        })
         
         return strategy
     
@@ -201,6 +241,13 @@ class TraderAgent(BaseAgent):
         if proposed_value > self.max_position_size:
             risk_assessment["approved"] = False
             risk_assessment["rejection_reason"] = "Position size exceeds limit"
+
+        # Respect RiskManager aggregated approval if available
+        risk_ctx = context.get("risk_assessments", {}) or {}
+        approval_status = risk_ctx.get("approval_status")
+        if approval_status and str(approval_status).lower() not in ("approved", "approve", "ok"):
+            risk_assessment["approved"] = False
+            risk_assessment["rejection_reason"] = f"Risk manager status: {approval_status}"
         
         return risk_assessment
     
