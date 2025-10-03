@@ -12,7 +12,7 @@ from typing import Any, Dict, List, Optional, Type
 
 from loguru import logger
 
-from .agents import BaseAgent, TraderAgent, ResearchAnalyst, RiskManager, MarketMonitor
+from .agents import BaseAgent, TraderAgent, ResearchAnalyst, RiskManager, MarketMonitor, CoordinatorAgent
 
 
 class AgentManager:
@@ -30,6 +30,7 @@ class AgentManager:
             "research_analyst": ResearchAnalyst,
             "risk_manager": RiskManager,
             "market_monitor": MarketMonitor,
+            "coordinator": CoordinatorAgent,
         }
         self.running = False
         self.coordination_interval = 30  # seconds
@@ -292,7 +293,25 @@ class AgentManager:
                 decision_data = result["decision"]["decision_data"]
                 risk_assessments.update(decision_data)
         
-        # Stage 4: Trading Execution
+        # Stage 4: Coordinator consolidates proposals
+        coordinators = [
+            agent_id for agent_id, agent in self.agents.items()
+            if isinstance(agent, CoordinatorAgent) and agent.state.value == "active"
+        ]
+
+        coordinator_outputs = {}
+        coordinator_context = context.copy()
+        coordinator_context["market_intelligence"] = market_intelligence
+        coordinator_context["research_recommendations"] = research_recommendations
+        coordinator_context["risk_assessments"] = risk_assessments
+
+        for coord_id in coordinators:
+            result = await self.run_agent_decision_cycle(coord_id, coordinator_context)
+            coordination_results[coord_id] = result
+            if result.get("success"):
+                coordinator_outputs = result["decision"]["decision_data"]
+
+        # Stage 5: Trading Execution
         traders = [
             agent_id for agent_id, agent in self.agents.items()
             if isinstance(agent, TraderAgent) and agent.state.value == "active"
@@ -302,6 +321,7 @@ class AgentManager:
         trading_context["market_intelligence"] = market_intelligence
         trading_context["research_recommendations"] = research_recommendations
         trading_context["risk_assessments"] = risk_assessments
+        trading_context["coordinator_proposal"] = coordinator_outputs
         
         for trader_id in traders:
             result = await self.run_agent_decision_cycle(trader_id, trading_context)

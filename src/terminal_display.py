@@ -61,6 +61,39 @@ class TerminalDisplay:
             self._active_status.update(styled_message)
         else:
             self.show_info(message)
+
+    def show_round_timings(self, round_num: int, metrics: Dict[str, float]):
+        """Display timing metrics for a simulation round."""
+        if not metrics:
+            return
+
+        table = Table(
+            title=f"[bold cyan]⏱️ Round {round_num} Timing Metrics[/bold cyan]",
+            box=box.ROUNDED,
+            show_header=True,
+            header_style="bold magenta"
+        )
+
+        table.add_column("Phase", style="cyan", justify="left")
+        table.add_column("Duration (s)", style="green", justify="right")
+
+        display_order = [
+            ("data_prep_s", "Market & Portfolio Prep"),
+            ("agent_coordination_s", "Agent Coordination"),
+            ("trade_processing_s", "Trade Processing"),
+            ("broadcast_s", "Broadcast Updates"),
+            ("round_total_s", "Round Execution"),
+            ("cooldown_s", "Inter-round Cooldown"),
+        ]
+
+        for key, label in display_order:
+            if key in metrics and metrics[key] is not None:
+                table.add_row(label, f"{metrics[key]:.2f}")
+
+        if len(table.rows) == 0:
+            return
+
+        self.console.print(table)
     
     def show_market_prices(self, prices: Dict[str, float], price_changes: Dict[str, float]):
         """Display market prices in a beautiful table."""

@@ -183,6 +183,12 @@ class TradingSimulation:
                 "config": {"max_portfolio_risk": 0.15}
             },
             {
+                "type": "coordinator",
+                "name": "Coordinator_Omega",
+                "portfolio_id": "main_trading_portfolio",
+                "config": {"require_risk_approval": True, "max_proposals": 3}
+            },
+            {
                 "type": "trader",
                 "name": "TraderAgent_Delta",
                 "portfolio_id": "main_trading_portfolio",

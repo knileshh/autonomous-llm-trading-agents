@@ -136,6 +136,7 @@ class TraderAgent(BaseAgent):
 
         research = context.get("research_recommendations", {})
         risk = context.get("risk_assessments", {})
+        coordinator = context.get("coordinator_proposal", {}) or {}
 
         # Extract buy list and ratings from research if available
         buy_list: List[str] = []
@@ -148,6 +149,17 @@ class TraderAgent(BaseAgent):
 
         # Filter research picks to tradable symbols with prices
         research_candidates = [s for s in buy_list if s in prices]
+
+        # Prefer coordinator proposals if present
+        try:
+            coord_syms = [p.get("symbol") for p in (coordinator.get("proposals", []) or []) if isinstance(p, dict)]
+            coord_syms = [s for s in coord_syms if s and s in prices]
+            if coord_syms:
+                # Keep intersection; if empty, still use research
+                intersection = [s for s in research_candidates if s in coord_syms]
+                research_candidates = intersection or research_candidates
+        except Exception:
+            pass
 
         # Avoid symbols risk manager suggests reducing
         try:
