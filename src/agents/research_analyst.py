@@ -253,6 +253,8 @@ class ResearchAnalyst(BaseAgent):
             "report_type": "market_analysis",
             "market_outlook": analysis_context.get("market_outlook", "neutral"),
             "recommendations": strategy_context.get("stock_recommendations", {}),
+            # Expose per-stock ratings to downstream agents (includes confidence)
+            "stock_ratings": analysis_context.get("stock_ratings", {}),
             "sector_views": strategy_context.get("sector_allocation", {}),
             "risk_assessment": risk_data,
             "key_themes": analysis_context.get("investment_themes", []),

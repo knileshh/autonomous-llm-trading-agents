@@ -27,6 +27,10 @@ class TraderAgent(BaseAgent):
         self.max_orders_per_minute = 10
         self.recent_orders: List[Dict[str, Any]] = []
         self.active_positions: Dict[str, Dict[str, Any]] = {}
+        # Soft-consensus knobs (can be configured via AgentManager.apply config)
+        self.exploration_rate: float = 0.15  # 15% chance to explore off-consensus pick
+        self.min_research_confidence: float = 0.5  # prefer ratings above this
+        self.size_jitter: float = 0.15  # +/- 15% random jitter on size
     
     async def _gather_information(self, context: Dict[str, Any]) -> Dict[str, Any]:
         """Gather trading-relevant information."""
@@ -133,10 +137,12 @@ class TraderAgent(BaseAgent):
         research = context.get("research_recommendations", {})
         risk = context.get("risk_assessments", {})
 
-        # Extract buy list from research if available
+        # Extract buy list and ratings from research if available
         buy_list: List[str] = []
+        ratings: Dict[str, Dict[str, Any]] = {}
         try:
             buy_list = list(research.get("recommendations", {}).get("buy", []))
+            ratings = research.get("stock_ratings", {}) or {}
         except Exception:
             buy_list = []
 
@@ -152,13 +158,26 @@ class TraderAgent(BaseAgent):
         except Exception:
             pass
 
-        # Rank candidates by positive momentum (price change), fallback to volume/first
+        # Rank candidates by a blend of momentum and research confidence
         def rank_symbol(symbol: str) -> float:
-            return price_changes.get(symbol, 0.0)
+            momentum = price_changes.get(symbol, 0.0)
+            conf = 0.0
+            r = ratings.get(symbol, {})
+            if isinstance(r, dict):
+                conf = float(r.get("confidence", 0.0) or 0.0)
+            return momentum + 0.05 * conf
 
         chosen_asset: Optional[str] = None
+        import random as _rnd
         if research_candidates:
-            chosen_asset = max(research_candidates, key=rank_symbol)
+            # Soft-consensus: with small probability, explore a different research pick
+            if _rnd.random() < self.exploration_rate and len(research_candidates) > 1:
+                # pick one of the top 2-3 candidates randomly
+                sorted_cands = sorted(research_candidates, key=rank_symbol, reverse=True)
+                pool = sorted_cands[: min(3, len(sorted_cands))]
+                chosen_asset = _rnd.choice(pool)
+            else:
+                chosen_asset = max(research_candidates, key=rank_symbol)
         elif prices:
             volumes = market_data.get("volumes", {})
             if volumes:
@@ -171,11 +190,21 @@ class TraderAgent(BaseAgent):
             current_price = prices.get(chosen_asset, 100)
             portfolio_value = context.get("portfolio", {}).get("total_value", 1000000)
             cash = context.get("portfolio", {}).get("cash", portfolio_value)
-            # Target a smaller per-trade allocation (e.g., 3%) to limit drawdowns
-            target_position_value = min(cash * 0.25, portfolio_value * 0.03)
+            # Target a smaller per-trade allocation (~3%), add a bit of human-like jitter
+            base_target = min(cash * 0.25, portfolio_value * 0.03)
+            jitter = 1.0 + _rnd.uniform(-self.size_jitter, self.size_jitter)
+            target_position_value = max(0.0, base_target * jitter)
             target_quantity = max(1, int(target_position_value / max(current_price, 0.01)))
 
             if market_trend in ["bullish", "neutral"] and target_quantity > 0:
+                # Downweight action if research confidence is too low
+                r_conf = 0.0
+                r_meta = ratings.get(chosen_asset, {}) if isinstance(ratings, dict) else {}
+                if isinstance(r_meta, dict):
+                    r_conf = float(r_meta.get("confidence", 0.0) or 0.0)
+                if r_conf < self.min_research_confidence:
+                    strategy["confidence"] = min(strategy["confidence"], 0.55)
+
                 strategy.update({
                     "action": "buy",
                     "target_asset": chosen_asset,
