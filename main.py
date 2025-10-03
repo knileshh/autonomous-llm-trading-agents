@@ -14,8 +14,9 @@ from datetime import datetime
 from pathlib import Path
 import sys
 import json
+import time
 import argparse
-from typing import Any
+from typing import Any, Dict
 
 # Custom JSON encoder for datetime
 class DateTimeEncoder(json.JSONEncoder):
@@ -214,12 +215,16 @@ class TradingSimulation:
         
         for round_num in range(1, rounds + 1):
             logger.info(f"\n=== TRADING ROUND {round_num} ===")
+
+            round_start = time.perf_counter()
+            metrics: Dict[str, float] = {}
             
             with self.display.status_spinner(
                 f"Round {round_num}/{rounds}: preparing market data...",
                 spinner="line"
             ):
                 # Advance market simulation time between rounds to create price movements
+                prep_start = time.perf_counter()
                 if round_num > 1:
                     self.display.update_status("Advancing simulated clock for new volatility...")
                     await self.market_simulator.advance_time(minutes=120)  # Advance 2 hours between rounds for more volatility
@@ -232,6 +237,7 @@ class TradingSimulation:
 
                 self.display.update_status("Refreshing portfolio valuations...")
                 await self.portfolio_manager.update_all_portfolios(market_data["prices"])
+                metrics["data_prep_s"] = time.perf_counter() - prep_start
 
                 portfolio_summary = self.portfolio_manager.get_all_portfolios_summary(market_data["prices"])
 
@@ -246,21 +252,32 @@ class TradingSimulation:
 
                 # Run coordinated agent decision cycle
                 self.display.update_status("Coordinating agents and waiting for LLM responses...")
+                coordination_start = time.perf_counter()
                 results = await self.agent_manager.coordinate_agents(context)
+                metrics["agent_coordination_s"] = time.perf_counter() - coordination_start
 
             # Process trading decisions outside of the spinner to avoid conflicting output
+            trade_start = time.perf_counter()
             await self._process_trading_decisions(results, market_data["prices"])
+            metrics["trade_processing_s"] = time.perf_counter() - trade_start
 
             # Send market updates via communication hub
+            broadcast_start = time.perf_counter()
             await self._broadcast_market_updates(market_data)
+            metrics["broadcast_s"] = time.perf_counter() - broadcast_start
 
             # Display round results
             self._display_round_results(round_num, results, market_data)
+            metrics["round_total_s"] = time.perf_counter() - round_start
 
             # Wait before next round with a visual indicator
             if round_num < rounds:
+                cooldown_start = time.perf_counter()
                 with self.display.status_spinner("Waiting for market to settle before next round...", spinner="dots"):
                     await asyncio.sleep(10)
+                metrics["cooldown_s"] = time.perf_counter() - cooldown_start
+
+            self.display.show_round_timings(round_num, metrics)
         
         logger.info("Trading rounds completed")
     
@@ -377,28 +394,6 @@ class TradingSimulation:
         print(f"  Total Assets: {sim_status['total_assets']}")
         print(f"  Market Events: {sim_status['active_events']}")
         print(f"  Final Sentiment: {sim_status['market_sentiment']:.2f}")
-        
-        # Export results to JSON file
-        self.export_results_to_json(portfolio_summary, agent_list, hub_status, sim_status)
-    
-    def export_results_to_json(self, portfolio_summary, agent_list, hub_status, sim_status):
-        """Export simulation results to a JSON file for analysis."""
-        results_data = {
-            "portfolio_summary": portfolio_summary,
-            "agent_performance": agent_list,
-            "communication_statistics": hub_status,
-            "market_statistics": sim_status,
-        }
-        
-        # Define file name with timestamp
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        file_name = f"simulation_results_{timestamp}.json"
-        
-        # Write to JSON file
-        with open(file_name, "w") as json_file:
-            json.dump(results_data, json_file, indent=4, cls=DateTimeEncoder)
-        
-        logger.info(f"Simulation results exported to {file_name}")
     
     async def save_results_to_file(self, filename: str = "simulation_results.json"):
         """Save detailed simulation results to a JSON file."""
