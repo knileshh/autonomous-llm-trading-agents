@@ -202,9 +202,19 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
+# Competitive Programming Helper
+.cph/
+
+# Word temporary files
+~$*.docx
+~$*.doc
+
 # Simulation Logs
 simulation_results*.json
 trading_simulation.log
 
 # Local configuration overrides
 config/settings.local.toml
+
+# Documentation folder
+docs/

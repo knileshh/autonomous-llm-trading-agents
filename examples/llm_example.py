@@ -1,37 +1,7 @@
 """
-Example: Using Real LLM Integration with Tr    elif config.llm.provider == \"anthropic\":
-        logger.info(f\"Initializing Anthropic with model: {co    elif config.llm.provider == \"anthropic\":
-        llm = create_llm_client(
-            provider=\"anthropic\",
-            api_key=config.llm.anthropic_api_key,
-            model=config.llm.anthropic_model
-        )
-    elif config.llm.provider == \"openrouter\":
-        llm = create_llm_client(
-            provider=\"openrouter\",
-            api_key=config.llm.openrouter_api_key,
-            model=config.llm.openrouter_model
-        )
-    else:m.anthropic_model}\")
-        llm_client = create_llm_client(
-            provider=\"anthropic\",
-            api_key=config.llm.anthropic_api_key,
-            model=config.llm.anthropic_model,
-            temperature=config.llm.anthropic_temperature,
-            max_tokens=config.llm.anthropic_max_tokens,
-        )
-    elif config.llm.provider == \"openrouter\":
-        logger.info(f\"Initializing Open Router with model: {config.llm.openrouter_model}\")
-        llm_client = create_llm_client(
-            provider=\"openrouter\",
-            api_key=config.llm.openrouter_api_key,
-            model=config.llm.openrouter_model,
-            temperature=config.llm.openrouter_temperature,
-            max_tokens=config.llm.openrouter_max_tokens,
-        )
-    else:ts
+Example: Using Real LLM Integration with Trading Agents
 
-This script demonstrates how to use OpenAI or Anthropic LLMs with the trading agents.
+This script demonstrates how to use OpenAI, Anthropic, or OpenRouter LLMs with the trading agents.
 Run this after setting up your API keys in the .env file.
 
 Requirements:
